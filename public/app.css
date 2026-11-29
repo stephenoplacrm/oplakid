@@ -718,3 +718,8 @@ button.wkid:hover{border-color:var(--ink)}
 .bdco #bd-b-sample,.bdco #bd-b-clear,.bdco #bd-b-coop,.bdco #bd-b-save{display:none}
 .bdco.bdguest #bd-saved{display:none}
 .bdco:not(.bdowner) #bd-co-inv,.bdco:not(.bdowner) #bd-co-reset{display:none}
+#s-build.bdfull{position:fixed;inset:0;z-index:25;margin:0;max-width:none;width:auto;display:flex;flex-direction:column;background:var(--paper);overflow:auto;padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+#s-build.bdfull>h1,#s-build.bdfull>.note{display:none}
+#s-build.bdfull>.bdbar,#s-build.bdfull>.bdbanner,#s-build.bdfull>.bdtabs,#s-build.bdfull>.bdhot,#s-build.bdfull>.playbar,#s-build.bdfull>.bdconfirm{flex:none;margin-top:4px;margin-bottom:4px}
+#s-build.bdfull>.bdstage{flex:1 1 auto;height:auto;min-height:220px}
+html.bdfull-on,html.bdfull-on body{overflow:hidden}
