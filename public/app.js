@@ -631,6 +631,7 @@ function show(name){
   if(name==='home')renderHome();
   if(name!=='build'&&bdT0)bdLeave();
   if(name!=='space'&&spT0)spLeave();
+  if(name!=='build'&&typeof bdFull==='function')bdFull(false);
   if(name==='world')renderWorldButtons();
   syncChatWrap();
   $('#to-school').hidden=!(uid&&curPid)||['login','auth','world'].includes(name);
@@ -2443,7 +2444,7 @@ function handleShortcut(e){
   if(screen==='parent'&&e.key==='Escape'){showHub();return true;}
   if(screen==='chess'&&e.key==='Escape'){$('#c-back').click();return true;}
   if(screen==='quiz'&&e.key==='Escape'){$('#q-back').click();return true;}
-  if(screen==='build'&&e.key==='Escape'){$('#bd-back').click();return true;}
+  if(screen==='build'&&e.key==='Escape'){if($('#s-build').classList.contains('bdfull'))bdFull(false);else $('#bd-back').click();return true;}
   if(screen==='space'&&e.key==='Escape'){$('#sp-back').click();return true;}
   return false;
 }
@@ -4083,6 +4084,21 @@ function bdLeave(){
 }
 $('#w-go-build').addEventListener('click',showBuild);
 $('#bd-back').addEventListener('click',()=>showHub());
+/* Toàn màn hình: phủ màn Xây nhà lên cả cửa sổ (dùng được cả trên iPhone), và nếu trình duyệt cho phép thì ẩn luôn thanh trình duyệt. */
+function bdFull(on){
+  const sec=$('#s-build'),b=$('#bd-b-full');
+  on=!!on;if(sec.classList.contains('bdfull')===on)return;
+  sec.classList.toggle('bdfull',on);document.documentElement.classList.toggle('bdfull-on',on);
+  b.setAttribute('aria-pressed',String(on));b.textContent=on?'⛶ Thoát toàn màn hình':'⛶ Toàn màn hình';
+  const de=document.documentElement,fs=document.fullscreenElement||document.webkitFullscreenElement;
+  try{
+    if(on&&!fs){const r=de.requestFullscreen||de.webkitRequestFullscreen;if(r){const p=r.call(de);if(p&&p.catch)p.catch(()=>{});}}
+    else if(!on&&fs){const x=document.exitFullscreen||document.webkitExitFullscreen;if(x){const p=x.call(document);if(p&&p.catch)p.catch(()=>{});}}
+  }catch(e){}
+  if(BD)requestAnimationFrame(()=>BD.resize());
+}
+$('#bd-b-full').addEventListener('click',e=>{e.currentTarget.blur();bdFull(!$('#s-build').classList.contains('bdfull'));});
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement))bdFull(false);}));
 $('#bd-like').addEventListener('click',()=>{if(bdView)room&&room.send({t:'house.like',hid:bdView.hid});});
 $('#bd-home').addEventListener('click',()=>showBuild());
 
