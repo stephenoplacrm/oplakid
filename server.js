@@ -11,6 +11,7 @@ const http = require('http');
 const crypto = require('crypto');
 const { promisify } = require('util');
 const express = require('express');
+const proxyaddr = require('proxy-addr');
 const { WebSocketServer } = require('ws');
 const Database = require('better-sqlite3');
 const { RaceManager, cleanNick } = require('./races');
@@ -99,6 +100,16 @@ DELETE FROM kid_friends WHERE a NOT IN (SELECT k FROM kid_profiles) OR b NOT IN 
 db.exec(`
 CREATE TABLE IF NOT EXISTS kid_houses(k TEXT PRIMARY KEY, rle TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS kid_house_likes(k TEXT NOT NULL, liker TEXT NOT NULL, PRIMARY KEY(k, liker));
+CREATE TABLE IF NOT EXISTS session_info(
+  token_hash TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  ip TEXT NOT NULL,
+  ua TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  seen_at INTEGER NOT NULL,
+  seen_ip TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS session_info_user ON session_info(user_id, seen_at);
 DELETE FROM kid_houses WHERE k NOT IN (SELECT k FROM kid_profiles);
 DELETE FROM kid_house_likes WHERE k NOT IN (SELECT k FROM kid_profiles) OR liker NOT IN (SELECT k FROM kid_profiles);
 `);
@@ -142,6 +153,11 @@ const q = {
   deleteUserSessions: db.prepare('DELETE FROM sessions WHERE user_id = ?'),
   deleteOtherSessions: db.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?'),
   purgeSessions: db.prepare('DELETE FROM sessions WHERE expires_at <= ?'),
+  insertSessionInfo: db.prepare('INSERT OR REPLACE INTO session_info(token_hash, user_id, ip, ua, created_at, seen_at, seen_ip) VALUES(?, ?, ?, ?, ?, ?, ?)'),
+  touchSessionInfo: db.prepare('UPDATE session_info SET seen_at = ?, seen_ip = ? WHERE token_hash = ? AND (seen_at < ? OR seen_ip <> ?)'),
+  purgeSessionInfo: db.prepare('DELETE FROM session_info WHERE seen_at < ?'),
+  userSessionInfo: db.prepare(`SELECT i.ip, i.ua, i.created_at, i.seen_at, i.seen_ip, (s.token_hash IS NOT NULL AND s.expires_at > ?) AS active
+    FROM session_info i LEFT JOIN sessions s ON s.token_hash = i.token_hash WHERE i.user_id = ? ORDER BY i.seen_at DESC LIMIT 50`),
   insertReset: db.prepare('INSERT INTO resets(token_hash, user_id, expires_at) VALUES(?, ?, ?)'),
   resetUser: db.prepare('SELECT user_id FROM resets WHERE token_hash = ? AND expires_at > ?'),
   deleteResets: db.prepare('DELETE FROM resets WHERE user_id = ?'),
@@ -188,10 +204,19 @@ function userFromRequest(req) {
   const row = q.sessionUser.get(sha256(token), Date.now());
   return row ? { id: row.id, email: row.email, tokenHash: sha256(token) } : null;
 }
-function startSession(res, userId) {
+/* Lịch sử đăng nhập: mỗi phiên lưu IP, trình duyệt, lúc đăng nhập và lúc online gần nhất; KHÔNG lưu mã cookie (chỉ khoá theo bản băm như bảng sessions). Tự xoá sau 90 ngày. */
+const SESSION_INFO_DAYS = 90;
+const clientIp = req => String((process.env.RENDER && req.headers['cf-connecting-ip']) || proxyaddr(req, app.get('trust proxy fn')) || 'unknown').replace(/^::ffff:/, '').slice(0, 64);
+const clientUa = req => String(req.headers['user-agent'] || '').slice(0, 300);
+function touchSession(tokenHash, ipAddr) {
+  const now = Date.now();
+  q.touchSessionInfo.run(now, ipAddr, tokenHash, now - 300_000, ipAddr);
+}
+function startSession(res, userId, req) {
   const token = newToken();
   const expires = Date.now() + SESSION_DAYS * 864e5;
   q.insertSession.run(sha256(token), userId, expires);
+  if (req) { const now = Date.now(), a = clientIp(req); q.insertSessionInfo.run(sha256(token), userId, a, clientUa(req), now, now, a); }
   q.touchLogin.run(Date.now(), userId);
   res.setHeader('Set-Cookie', `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}${COOKIE_SECURE ? '; Secure' : ''}`);
 }
@@ -209,7 +234,7 @@ function rateLimited(key, max, windowMs) {
   return b.n > max;
 }
 setInterval(() => { const now = Date.now(); for (const [k, b] of buckets) if (b.reset <= now) buckets.delete(k); }, 60_000).unref();
-setInterval(() => { const now = Date.now(); q.purgeSessions.run(now); q.purgeResets.run(now); }, 3_600_000).unref();
+setInterval(() => { const now = Date.now(); q.purgeSessions.run(now); q.purgeResets.run(now); q.purgeSessionInfo.run(now - SESSION_INFO_DAYS * 864e5); }, 3_600_000).unref();
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const normEmail = e => String(e || '').trim().toLowerCase();
@@ -291,6 +316,7 @@ function requireUser(req, res, next) {
   const u = userFromRequest(req);
   if (!u) return res.status(401).json({ error: 'Bạn cần đăng nhập.' });
   req.user = u;
+  touchSession(u.tokenHash, clientIp(req));
   next();
 }
 const ip = req => req.ip || 'unknown';
@@ -303,6 +329,7 @@ const publicUser = u => ({ id: u.id, email: u.email, admin: isAdmin(u) });
 app.get('/api/auth/me', (req, res) => {
   const u = userFromRequest(req);
   if (!u) return res.status(401).json({ error: 'Chưa đăng nhập.' });
+  touchSession(u.tokenHash, clientIp(req));
   res.json({ user: publicUser(u) });
 });
 
@@ -317,7 +344,7 @@ app.post('/api/auth/register', wrap(async (req, res) => {
   const id = crypto.randomUUID();
   const now = Date.now();
   q.insertUser.run(id, email, await hashPassword(password), now, now);
-  startSession(res, id);
+  startSession(res, id, req);
   res.status(201).json({ user: publicUser({ id, email }) });
 }));
 
@@ -331,7 +358,7 @@ app.post('/api/auth/login', wrap(async (req, res) => {
   const ok = row ? await verifyPassword(password, row.pw) : (DUMMY_HASH && await verifyPassword(password, DUMMY_HASH), false);
   if (!ok) return res.status(401).json({ error: 'Email hoặc mật khẩu chưa đúng.' });
   if (row.disabled) return res.status(403).json({ error: 'Tài khoản này đang bị khoá. Ba mẹ hãy liên hệ OplaKid nhé.' });
-  startSession(res, row.id);
+  startSession(res, row.id, req);
   res.json({ user: publicUser(row) });
 }));
 
@@ -384,7 +411,7 @@ app.get('/auth/google/callback', wrap(async (req, res) => {
     row = { id };
   }
   if (row.disabled) return authFail(res, 'locked');
-  startSession(res, row.id);
+  startSession(res, row.id, req);
   res.append('Set-Cookie', `${OAUTH_COOKIE}=; Path=/auth; HttpOnly; SameSite=Lax; Max-Age=0${COOKIE_SECURE ? '; Secure' : ''}`);
   res.redirect('/');
 }));
@@ -422,7 +449,7 @@ app.post('/api/auth/reset', wrap(async (req, res) => {
   q.updatePw.run(await hashPassword(password), row.user_id);
   q.deleteResets.run(row.user_id);
   q.deleteUserSessions.run(row.user_id);
-  startSession(res, row.user_id);
+  startSession(res, row.user_id, req);
   const u = q.userById.get(row.user_id);
   res.json({ user: publicUser(u) });
 }));
@@ -584,6 +611,11 @@ app.post('/api/admin/users/:id/logout', adminOnly, (req, res) => {
   adminLog(req, 'đăng xuất mọi thiết bị', t);
   res.json({ ok: true });
 });
+app.get('/api/admin/users/:id/sessions', adminOnly, (req, res) => {
+  const t = adminTarget(req, res); if (!t) return;
+  adminLog(req, 'xem IP và thiết bị đăng nhập', t);
+  res.json({ days: SESSION_INFO_DAYS, items: q.userSessionInfo.all(Date.now(), t.id).map(r => ({ ip: r.ip, lastIp: r.seen_ip, ua: r.ua, createdAt: r.created_at, seenAt: r.seen_at, active: !!r.active })) });
+});
 app.post('/api/admin/users/:id/reset-link', adminOnly, (req, res) => {
   const t = adminTarget(req, res); if (!t) return;
   if (rateLimited('adminreset:' + req.user.id, 30, 3_600_000)) return res.status(429).json({ error: 'Tạo quá nhiều link.' });
@@ -633,7 +665,9 @@ server.on('upgrade', (req, socket, head) => {
   let count = 0;
   for (const p of peers.values()) if (p.userId === user.id) count++;
   if (count >= MAX_SOCKETS_PER_USER) { socket.write('HTTP/1.1 429 Too Many Requests\r\n\r\n'); socket.destroy(); return; }
-  wss.handleUpgrade(req, socket, head, ws => { ws.user = user; wss.emit('connection', ws); });
+  const ipAddr = clientIp(req);
+  touchSession(user.tokenHash, ipAddr);
+  wss.handleUpgrade(req, socket, head, ws => { ws.user = user; ws.ipAddr = ipAddr; wss.emit('connection', ws); });
 });
 
 const AVATARS = new Set(['🐯', '🐰', '🐼', '🦊', '🐸', '🐱', '🐶', '🐻', '🐨', '🐵', '🦁', '🐮', '🐷', '🐹', '🐭', '🐔', '🐧', '🐦', '🦉', '🦄', '🐲', '🐙', '🦋', '🐢', '🐬', '🐳', '🦖', '🦒', '🐘', '🦓', '🐝', '🐞', '🦀', '🐥', '🦔']);
@@ -1061,6 +1095,7 @@ setInterval(() => {
     if (!p.ws.isAlive) { p.ws.terminate(); continue; }
     p.ws.isAlive = false;
     p.ws.ping();
+    if (p.ws.user && p.ws.ipAddr) touchSession(p.ws.user.tokenHash, p.ws.ipAddr);
   }
 }, 30_000).unref();
 
