@@ -151,6 +151,50 @@
       </div>
     </section>
 
+    <section id="s-sci" hidden>
+      <div class="playbar">
+        <button class="pill" id="sci-back" type="button">Về khu vui chơi <kbd>Esc</kbd></button>
+        <div class="hud" id="sci-hud"></div>
+        <div class="toggles"><button class="tg tg-sound" type="button" aria-label="Âm thanh" aria-pressed="true">🔊</button></div>
+      </div>
+      <h1 class="oneline">🔬 Lớp Khoa học</h1>
+      <div class="sptabs" role="tablist" aria-label="Chọn hoạt động">
+        <button class="chip" id="sci-tab-explore" type="button" role="tab" aria-pressed="true">🔬 Khám phá chủ đề</button>
+        <button class="chip" id="sci-tab-quiz" type="button" role="tab" aria-pressed="false">❓ Đố vui khoa học</button>
+      </div>
+      <div id="sci-explore">
+        <p class="note" id="sci-progress"></p>
+        <div class="splist" id="sci-topics" role="group" aria-label="Chọn chủ đề"></div>
+        <div class="dvcard spinfo" id="sci-card">
+          <h2 id="sci-title"></h2>
+          <p id="sci-intro"></p>
+          <p class="sci-act" id="sci-actnote"></p>
+          <div class="sci-stage" id="sci-act"></div>
+          <h3 class="sci-h3">Em nhớ nhé</h3>
+          <ul class="spfacts" id="sci-facts"></ul>
+        </div>
+      </div>
+      <div id="sci-quiz" hidden>
+        <div id="sci-q-lobby" class="clobby">
+          <p class="note">Mỗi lần có 10 câu: 4 câu dễ, 4 câu vừa, 2 câu khó. Em đọc kỹ rồi chọn đáp án đúng nhé. Nếu chưa biết, em quay lại phần Khám phá để tìm câu trả lời.</p>
+          <button class="btn primary" id="sci-q-play" type="button">▶ Chơi</button>
+          <p class="note" id="sci-q-best"></p>
+        </div>
+        <div id="sci-q-game" class="dvcard" hidden>
+          <h2 id="sci-q" class="dvq"></h2>
+          <div id="sci-opts" class="dvopts"></div>
+          <p id="sci-fb" class="dvfb" aria-live="polite"></p>
+          <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="sci-next" type="button" hidden>Câu tiếp theo</button></div>
+          <p class="note">Bấm vào đáp án hoặc nhấn phím 1, 2, 3, 4.</p>
+        </div>
+        <div id="sci-q-over" class="cover" hidden>
+          <div class="stars" id="sci-stars"></div>
+          <h2 id="sci-over-title"></h2><p id="sci-over-sub"></p>
+          <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="sci-again" type="button">Chơi tiếp</button><button class="btn" id="sci-to-explore" type="button">Về khám phá</button></div>
+        </div>
+      </div>
+    </section>
+
     <section id="s-quiz" hidden>
       <div class="playbar">
         <button class="pill" id="q-back" type="button">Về khu vui chơi <kbd>Esc</kbd></button>
@@ -437,6 +481,7 @@
         <button class="classbtn" id="w-go-quiz" type="button"><span class="cico" aria-hidden="true">🧩</span><b>Lớp Đố vui</b><span class="crec" id="w-quiz-rec">Đố vui và ô chữ</span></button>
         <button class="classbtn" id="w-go-space" type="button"><span class="cico" aria-hidden="true">🪐</span><b>Lớp Vũ trụ</b><span class="crec" id="w-space-rec">Hệ Mặt Trời và các hành tinh</span></button>
         <button class="classbtn" id="w-go-bio" type="button"><span class="cico" aria-hidden="true">🫀</span><b>Lớp Sinh học</b><span class="crec" id="w-bio-rec">Cơ thể người</span></button>
+        <button class="classbtn" id="w-go-sci" type="button"><span class="cico" aria-hidden="true">🔬</span><b>Lớp Khoa học</b><span class="crec" id="w-sci-rec">Nước, lực, cây cối, con vật</span></button>
         <button class="classbtn" id="w-go-build" type="button"><span class="cico" aria-hidden="true">🏗</span><b>Xây nhà</b><span class="crec">Xây nhà, xe, con vật bằng khối</span></button>
         <button class="classbtn" id="w-go-chess" type="button"><span class="cico" aria-hidden="true">♞</span><b>Lớp Cờ vua</b><span class="crec" id="w-chess-rec"></span></button>
       </div>
@@ -614,6 +659,7 @@
 <script src="/chess.js" defer></script>
 <script src="/space.js" defer></script>
 <script src="/body.js" defer></script>
+<script src="/science.js" defer></script>
 <script src="/app.js" defer></script>
 </body>
 </html>
