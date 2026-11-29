@@ -81,7 +81,7 @@
       </div>
       <div id="sp-explore">
         <p class="note" id="sp-progress"></p>
-        <div class="spstage"><canvas id="sp-cv" aria-label="Hệ Mặt Trời 3D: Mặt Trời và 8 hành tinh"></canvas><div class="bdhint" id="sp-hint">Kéo để xoay. Lăn chuột hoặc chụm hai ngón để phóng to. Bấm vào hành tinh để xem.</div></div>
+        <div class="spstage"><button class="chip spfullbtn" id="sp-full" type="button" aria-pressed="false" title="Phóng to hình ra cả màn hình. Bấm Esc để thoát.">⛶ Toàn màn hình</button><canvas id="sp-cv" aria-label="Hệ Mặt Trời 3D: Mặt Trời và 8 hành tinh"></canvas><div class="bdhint" id="sp-hint">Kéo để xoay. Lăn chuột hoặc chụm hai ngón để phóng to. Bấm vào hành tinh để xem.</div></div>
         <div class="splist" id="sp-list" role="group" aria-label="Chọn hành tinh"></div>
         <div class="dvcard spinfo" id="sp-info" aria-live="polite"></div>
         <p class="note">Hình chỉ để xem cho vui: nếu vẽ đúng tỉ lệ thì các hành tinh nhỏ xíu và ở rất xa nhau. Các hành tinh đi quanh Mặt Trời theo tốc độ gần đúng, hành tinh càng xa đi càng chậm.</p>
@@ -103,6 +103,50 @@
           <div class="stars" id="sp-stars"></div>
           <h2 id="sp-over-title"></h2><p id="sp-over-sub"></p>
           <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="sp-again" type="button">Chơi tiếp</button><button class="btn" id="sp-to-explore" type="button">Về khám phá</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s-bio" hidden>
+      <div class="playbar">
+        <button class="pill" id="bio-back" type="button">Về khu vui chơi <kbd>Esc</kbd></button>
+        <div class="hud" id="bio-hud"></div>
+        <div class="toggles"><button class="tg tg-sound" type="button" aria-label="Âm thanh" aria-pressed="true">🔊</button></div>
+      </div>
+      <h1 class="oneline">🫀 Lớp Sinh học</h1>
+      <div class="sptabs" role="tablist" aria-label="Chọn hoạt động">
+        <button class="chip" id="bio-tab-explore" type="button" role="tab" aria-pressed="true">🫀 Khám phá cơ thể người</button>
+        <button class="chip" id="bio-tab-quiz" type="button" role="tab" aria-pressed="false">❓ Đố vui cơ thể</button>
+      </div>
+      <div id="bio-explore">
+        <p class="note" id="bio-progress"></p>
+        <div class="splist" id="bio-sys" role="group" aria-label="Chọn hệ cơ quan"></div>
+        <div class="biofig">
+          <div class="biosvg" id="bio-fig"></div>
+          <div>
+            <div class="splist" id="bio-organs" role="group" aria-label="Chọn bộ phận"></div>
+            <div class="dvcard spinfo" id="bio-info" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="note">Hình chỉ để minh hoạ cho vui, vị trí và hình dạng các bộ phận được vẽ đơn giản. Em bấm vào hình hoặc bấm vào tên để xem. Nếu em thắc mắc về cơ thể mình, em hỏi ba mẹ hoặc thầy cô nhé.</p>
+      </div>
+      <div id="bio-quiz" hidden>
+        <div id="bio-q-lobby" class="clobby">
+          <p class="note">Mỗi lần có 10 câu: 4 câu dễ, 4 câu vừa, 2 câu khó. Em đọc kỹ rồi chọn đáp án đúng nhé. Nếu chưa biết, em quay lại phần Khám phá để tìm câu trả lời.</p>
+          <button class="btn primary" id="bio-q-play" type="button">▶ Chơi</button>
+          <p class="note" id="bio-q-best"></p>
+        </div>
+        <div id="bio-q-game" class="dvcard" hidden>
+          <h2 id="bio-q" class="dvq"></h2>
+          <div id="bio-opts" class="dvopts"></div>
+          <p id="bio-fb" class="dvfb" aria-live="polite"></p>
+          <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="bio-next" type="button" hidden>Câu tiếp theo</button></div>
+          <p class="note">Bấm vào đáp án hoặc nhấn phím 1, 2, 3, 4.</p>
+        </div>
+        <div id="bio-q-over" class="cover" hidden>
+          <div class="stars" id="bio-stars"></div>
+          <h2 id="bio-over-title"></h2><p id="bio-over-sub"></p>
+          <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="bio-again" type="button">Chơi tiếp</button><button class="btn" id="bio-to-explore" type="button">Về khám phá</button></div>
         </div>
       </div>
     </section>
@@ -392,6 +436,7 @@
         <button class="classbtn" id="w-go-typing" type="button"><span class="cico" aria-hidden="true">⌨️</span><b>Lớp Gõ phím</b><span class="crec" id="w-typing-rec"></span></button>
         <button class="classbtn" id="w-go-quiz" type="button"><span class="cico" aria-hidden="true">🧩</span><b>Lớp Đố vui</b><span class="crec" id="w-quiz-rec">Đố vui và ô chữ</span></button>
         <button class="classbtn" id="w-go-space" type="button"><span class="cico" aria-hidden="true">🪐</span><b>Lớp Vũ trụ</b><span class="crec" id="w-space-rec">Hệ Mặt Trời và các hành tinh</span></button>
+        <button class="classbtn" id="w-go-bio" type="button"><span class="cico" aria-hidden="true">🫀</span><b>Lớp Sinh học</b><span class="crec" id="w-bio-rec">Cơ thể người</span></button>
         <button class="classbtn" id="w-go-build" type="button"><span class="cico" aria-hidden="true">🏗</span><b>Xây nhà</b><span class="crec">Xây nhà, xe, con vật bằng khối</span></button>
         <button class="classbtn" id="w-go-chess" type="button"><span class="cico" aria-hidden="true">♞</span><b>Lớp Cờ vua</b><span class="crec" id="w-chess-rec"></span></button>
       </div>
@@ -568,6 +613,7 @@
 
 <script src="/chess.js" defer></script>
 <script src="/space.js" defer></script>
+<script src="/body.js" defer></script>
 <script src="/app.js" defer></script>
 </body>
 </html>

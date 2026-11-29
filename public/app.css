@@ -742,3 +742,34 @@ button.wkid:hover{border-color:var(--ink)}
 #s-build.bdfull>.bdbar,#s-build.bdfull>.bdbanner,#s-build.bdfull>.bdtabs,#s-build.bdfull>.bdhot,#s-build.bdfull>.playbar,#s-build.bdfull>.bdconfirm{flex:none;margin-top:4px;margin-bottom:4px}
 #s-build.bdfull>.bdstage{flex:1 1 auto;height:auto;min-height:220px}
 html.bdfull-on,html.bdfull-on body{overflow:hidden}
+
+/* Lớp Vũ trụ: toàn màn hình */
+.spfullbtn{position:absolute;top:10px;right:10px;z-index:2}
+.spstage .bdhint{max-width:calc(100% - 210px)}
+@media(max-width:600px){.spstage .bdhint{top:54px;max-width:calc(100% - 20px)}}
+#s-space.spfull{position:fixed;inset:0;z-index:25;margin:0;max-width:none;width:auto;display:flex;flex-direction:column;background:var(--paper);overflow:auto;padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+#s-space.spfull>h1,#s-space.spfull .note,#s-space.spfull .sptabs{display:none}
+#s-space.spfull>.playbar{flex:none;margin:4px 0}
+#s-space.spfull>#sp-explore{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+#s-space.spfull>#sp-explore[hidden]{display:none}
+#s-space.spfull .spstage{flex:1 1 auto;height:auto;min-height:50vh}
+#s-space.spfull .splist{flex:none;margin:6px 0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+#s-space.spfull .splist .chip{white-space:nowrap;flex:none}
+#s-space.spfull .spinfo{flex:none;max-height:24vh;overflow:auto;margin-top:0}
+html.spfull-on,html.spfull-on body{overflow:hidden}
+
+/* Lớp Sinh học */
+.biofig{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:16px;align-items:start}
+@media(max-width:720px){.biofig{grid-template-columns:1fr}.biofig>div:last-child{order:-1}}
+.biosvg{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:8px;width:100%;max-width:340px;margin:0 auto}
+.biosvg svg{display:block;width:100%;height:auto;max-height:72vh}
+.biosvg .bsil{fill:#f6dcc4;stroke:#d7b698;stroke-width:2}
+.biosvg .bsil-o{stroke:#d7b698}
+.biosvg .bsil-f{stroke:#f6dcc4}
+.bsys{display:none}
+.bsys.on{display:inline}
+.bo{cursor:pointer;transition:opacity .2s}
+.bo:hover{filter:brightness(1.1)}
+.bsys.has-sel .bo:not(.sel){opacity:.3}
+.bo.sel{filter:drop-shadow(0 0 4px #ffcf33) drop-shadow(0 0 2px #fff)}
+.bo:focus-visible{outline:3px solid var(--ink);outline-offset:2px}

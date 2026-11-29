@@ -442,7 +442,7 @@ function doneBtn(stage,fn){const b=document.createElement('button');b.type='butt
 const GTAG={bubble:v=>v+' bóng',frog:v=>v+' giây',quiz:v=>v+'/10',mole:v=>v+' chú chuột',rocket:v=>v+' từ',scramble:v=>v+'/8',dragon:v=>'còn '+v+' bạn'};
 
 /* ================= Storage ================= */
-const DEFAULTS={build:null,space:{seen:{}},qbest:{},chess:{w:0,l:0,d:0,elo:500,n:0},avatar:'🐯',nick:'',sound:true,music:true,speak:true,chat:true,look:null,limit:45,certs:{},exams:{},tipHands:false,kbFull:false,unlockAll:false,updatedAt:0,sessions:[],miss:{},ghosts:{},best:{},bestWpm:{},gbest:{},gdur:{}};
+const DEFAULTS={build:null,space:{seen:{}},bio:{seen:{}},qbest:{},chess:{w:0,l:0,d:0,elo:500,n:0},avatar:'🐯',nick:'',sound:true,music:true,speak:true,chat:true,look:null,limit:45,certs:{},exams:{},tipHands:false,kbFull:false,unlockAll:false,updatedAt:0,sessions:[],miss:{},ghosts:{},best:{},bestWpm:{},gbest:{},gdur:{}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function readJSON(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
@@ -624,13 +624,15 @@ function needFull(){
 }
 function show(name){
   screen=name;
-  ['space','build','quiz','chess','home','play','game','results','parent','online','login','world','auth','cert'].forEach(s=>$('#s-'+s).hidden=s!==name);
+  ['bio','space','build','quiz','chess','home','play','game','results','parent','online','login','world','auth','cert'].forEach(s=>$('#s-'+s).hidden=s!==name);
   $('#deck').hidden=!(name==='home'||name==='play'||name==='game');
   $('#home-bottom').hidden=name!=='home';
   ensureKB(needFull());
   if(name==='home')renderHome();
   if(name!=='build'&&bdT0)bdLeave();
+  if(name!=='space'&&typeof spFull==='function')spFull(false);
   if(name!=='space'&&spT0)spLeave();
+  if(name!=='bio'&&bioT0)bioLeave();
   if(name!=='build'&&typeof bdFull==='function')bdFull(false);
   if(name==='world')renderWorldButtons();
   syncChatWrap();
@@ -659,7 +661,7 @@ function fmtClock(s){s=Math.ceil(s);return Math.floor(s/60)+':'+String(s%60).pad
 function todayMin(){const d=new Date().toDateString();return state.sessions.filter(s=>new Date(s.t).toDateString()===d).reduce((a,s)=>a+s.secs/60,0);}
 function modeName(s){
   if(s.unit==='build')return 'Xây nhà';
-  if(s.unit==='space')return s.step;
+  if(s.unit==='space'||s.unit==='bio')return s.step;
   if(s.unit==='quiz')return s.step;
   if(s.unit==='chess')return 'Cờ vua: '+s.step;
   if(s.unit==='race'&&s.step==='online')return 'Đua với bạn';
@@ -2445,7 +2447,8 @@ function handleShortcut(e){
   if(screen==='chess'&&e.key==='Escape'){$('#c-back').click();return true;}
   if(screen==='quiz'&&e.key==='Escape'){$('#q-back').click();return true;}
   if(screen==='build'&&e.key==='Escape'){if($('#s-build').classList.contains('bdfull'))bdFull(false);else $('#bd-back').click();return true;}
-  if(screen==='space'&&e.key==='Escape'){$('#sp-back').click();return true;}
+  if(screen==='space'&&e.key==='Escape'){if($('#s-space').classList.contains('spfull'))spFull(false);else $('#sp-back').click();return true;}
+  if(screen==='bio'&&e.key==='Escape'){$('#bio-back').click();return true;}
   return false;
 }
 
@@ -2549,6 +2552,8 @@ function renderWorldButtons(){
   $('#w-chess-rec').textContent=eloTxt(chessElo())+((r.w+r.l+r.d)?' · Thắng '+r.w+' · Thua '+r.l:'');
   $('#w-typing-rec').textContent='Đã xong '+done+'/'+FLAT.length+' bài';
   const sb=(state.qbest||{}).space,sn=spSeenCount();
+  const bn=bioSeenCount(),bb=(state.qbest||{}).bio;
+  $('#w-bio-rec').textContent=bn||bb!=null?'Đã khám phá '+bn+'/'+OplaBody.ORGANS.length+' bộ phận'+(bb!=null?' · Đố vui '+bb+'/10':''):'Cơ thể người';
   $('#w-space-rec').textContent=sn||sb!=null?'Đã khám phá '+sn+'/8 hành tinh'+(sb!=null?' · Đố vui '+sb+'/10':''):'Hệ Mặt Trời và các hành tinh';
 }
 function showHub(){stopAll();if(online)leaveRoomSilently();chessLeaveGame(true);if(qg&&qg.tick)clearInterval(qg.tick);qg=null;openWorld();}
@@ -4103,8 +4108,63 @@ $('#bd-like').addEventListener('click',()=>{if(bdView)room&&room.send({t:'house.
 $('#bd-home').addEventListener('click',()=>showBuild());
 
 
+/* ================= Đố vui dùng chung cho các lớp khoa học (Vũ trụ, Sinh học) =================
+   p là tiền tố id trong index.html (sp, bio); o.build() trả về 10 câu {q,a,e,opts}; kỷ lục lưu ở state.qbest[o.key]. */
+let clsQ=null;
+function makeClassQuiz(o){
+  const E=n=>$('#'+o.p+'-'+n),api={};
+  api.reset=()=>{clsQ=null;};
+  api.lobby=()=>{
+    api.reset();E('q-lobby').hidden=false;E('q-game').hidden=true;E('q-over').hidden=true;E('hud').textContent='';
+    const b=(state.qbest||{})[o.key];E('q-best').textContent=b!=null?'Kỷ lục của em: '+b+'/10 câu đúng.':o.none;
+  };
+  api.start=()=>guardStart(()=>{
+    const g=clsQ={p:o.p,qs:o.build(),i:0,ok:0,locked:false,t0:performance.now(),streak:0};
+    E('q-lobby').hidden=true;E('q-over').hidden=true;E('q-game').hidden=false;
+    const render=()=>{
+      const q=g.qs[g.i];g.locked=false;
+      E('hud').textContent='Câu '+(g.i+1)+'/'+g.qs.length+' · Đúng '+g.ok;
+      E('q').textContent=q.q;E('fb').textContent='';E('next').hidden=true;
+      const box=E('opts');box.innerHTML='';
+      q.opts.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.className='dvopt';b.textContent=(k+1)+'. '+t;b.dataset.v=t;b.addEventListener('click',()=>pick(b));box.appendChild(b);});
+    };
+    const pick=b=>{
+      if(g.locked||clsQ!==g)return;g.locked=true;const q=g.qs[g.i],good=b.dataset.v===q.a;
+      $$('#'+o.p+'-opts .dvopt').forEach(x=>{if(x.dataset.v===q.a)x.classList.add('ok');x.disabled=true;});
+      if(good){g.ok++;g.streak++;beep(780,.08);setTimeout(()=>beep(1040,.1),90);}
+      else{g.streak=0;b.classList.add('bad');beep(200,.15,'triangle',.06);}
+      E('fb').textContent=(good?(g.streak>=3?'Đúng rồi! Em đúng liên tiếp '+g.streak+' câu! 🔥 ':'Đúng rồi! 🎉 '):'Chưa đúng. Đáp án là: '+q.a+'. ')+q.e;
+      const last=g.i+1>=g.qs.length;E('next').textContent=last?'Xem kết quả':'Câu tiếp theo';E('next').hidden=false;E('next').focus({preventScroll:true});
+    };
+    g.next=()=>{
+      if(!g.locked||clsQ!==g)return;g.i++;
+      if(g.i<g.qs.length){render();return;}
+      const stars=g.ok>=9?3:g.ok>=6?2:1;
+      state.qbest=Object.assign({},state.qbest);if(state.qbest[o.key]==null||g.ok>state.qbest[o.key])state.qbest[o.key]=g.ok;
+      record({unit:o.unit,step:o.step,acc:g.ok/g.qs.length,wpm:0,chars:0,errs:0,secs:Math.max(5,(performance.now()-g.t0)/1000)});
+      if(stars>=2)cheer(stars);
+      E('q-game').hidden=true;E('q-over').hidden=false;E('hud').textContent='';
+      E('stars').innerHTML=[1,2,3].map(n=>'<span class="'+(n<=stars?'':'off')+'">⭐</span>').join('');
+      E('over-title').textContent='Em trả lời đúng '+g.ok+'/'+g.qs.length+' câu!';
+      E('over-sub').textContent=g.ok===g.qs.length?'Tuyệt vời! Em đúng hết rồi.':'Em xem lại phần Khám phá hoặc chơi lại để được nhiều sao hơn nhé.';
+      clsQ=null;
+    };
+    render();
+  });
+  api.init=()=>{E('q-play').addEventListener('click',api.start);E('again').addEventListener('click',api.start);E('next').addEventListener('click',()=>{if(clsQ&&clsQ.p===o.p&&clsQ.next)clsQ.next();});};
+  return api;
+}
+document.addEventListener('keydown',e=>{
+  if(!clsQ||(screen!=='space'&&screen!=='bio')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const n=+e.key,nx=$('#'+clsQ.p+'-next');
+  if(n>=1&&n<=4&&!clsQ.locked){const b=$$('#'+clsQ.p+'-opts .dvopt')[n-1];if(b)b.click();}
+  else if((e.key==='Enter'||e.key===' ')&&clsQ.locked&&document.activeElement!==nx){e.preventDefault();clsQ.next();}
+});
+const spQuiz=makeClassQuiz({p:'sp',key:'space',unit:'space',step:'Đố vui vũ trụ',none:'Em chưa chơi đố vui vũ trụ.',build:()=>OplaSpace.buildQuiz()});
+const bioQuiz=makeClassQuiz({p:'bio',key:'bio',unit:'bio',step:'Đố vui cơ thể người',none:'Em chưa chơi đố vui cơ thể.',build:()=>OplaBody.buildQuiz()});
+
 /* ================= Lớp Vũ trụ (dữ liệu, câu đố và hình 3D nằm trong public/space.js) ================= */
-let SP=null,spT0=0,spSel=null,spQ=null,spInit=false;
+let SP=null,spT0=0,spSel=null,spInit=false;
 const spSeenCount=()=>Object.keys((state.space&&state.space.seen)||{}).length;
 function spLeave(){
   if(SP)SP.stop();
@@ -4144,18 +4204,17 @@ function spTab(which){
   const q=which==='quiz';
   $('#sp-explore').hidden=q;$('#sp-quiz').hidden=!q;
   $('#sp-tab-explore').setAttribute('aria-pressed',String(!q));$('#sp-tab-quiz').setAttribute('aria-pressed',String(q));
-  if(q){if(SP)SP.stop();spQuizLobby();}else if(SP){SP.start();}
+  if(q){spFull(false);if(SP)SP.stop();spQuiz.lobby();}else if(SP){SP.start();}
 }
 async function showSpace(){
   stopAll();show('space');
   if(!spInit){spInit=true;
     $('#sp-tab-explore').addEventListener('click',()=>spTab('explore'));$('#sp-tab-quiz').addEventListener('click',()=>spTab('quiz'));
-    $('#sp-q-play').addEventListener('click',spQuizStart);$('#sp-again').addEventListener('click',spQuizStart);
+    spQuiz.init();
     $('#sp-to-explore').addEventListener('click',()=>spTab('explore'));
-    $('#sp-next').addEventListener('click',()=>{if(spQ&&spQ.next)spQ.next();});
     window.addEventListener('resize',()=>{if(SP&&screen==='space')SP.resize();});
   }
-  spQ=null;spT0=spT0||performance.now();
+  spQuiz.reset();spT0=spT0||performance.now();
   spSel=null;spRenderList();spRenderInfo();spTab('explore');
   $('#sp-hint').hidden=false;
   let T;try{T=await loadThree();}catch(e){$('#sp-hint').textContent='Chưa tải được hình 3D. Em kiểm tra mạng rồi thử lại nhé. Em vẫn đọc được thông tin bên dưới.';return;}
@@ -4164,50 +4223,84 @@ async function showSpace(){
   SP.select(null);
   if(!$('#sp-explore').hidden)SP.start();
 }
-function spQuizLobby(){
-  $('#sp-q-lobby').hidden=false;$('#sp-q-game').hidden=true;$('#sp-q-over').hidden=true;$('#sp-hud').textContent='';
-  const b=(state.qbest||{}).space;$('#sp-q-best').textContent=b!=null?'Kỷ lục của em: '+b+'/10 câu đúng.':'Em chưa chơi đố vui vũ trụ.';
-}
-function spQuizStart(){guardStart(()=>{
-  const g=spQ={qs:OplaSpace.buildQuiz(),i:0,ok:0,locked:false,t0:performance.now(),streak:0};
-  $('#sp-q-lobby').hidden=true;$('#sp-q-over').hidden=true;$('#sp-q-game').hidden=false;
-  const render=()=>{
-    const q=g.qs[g.i];g.locked=false;
-    $('#sp-hud').textContent='Câu '+(g.i+1)+'/'+g.qs.length+' · Đúng '+g.ok;
-    $('#sp-q').textContent=q.q;$('#sp-fb').textContent='';$('#sp-next').hidden=true;
-    const box=$('#sp-opts');box.innerHTML='';
-    q.opts.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.className='dvopt';b.textContent=(k+1)+'. '+o;b.dataset.v=o;b.addEventListener('click',()=>pick(b));box.appendChild(b);});
-  };
-  const pick=b=>{
-    if(g.locked||spQ!==g)return;g.locked=true;const q=g.qs[g.i],good=b.dataset.v===q.a;
-    $$('#sp-opts .dvopt').forEach(x=>{if(x.dataset.v===q.a)x.classList.add('ok');x.disabled=true;});
-    if(good){g.ok++;g.streak++;beep(780,.08);setTimeout(()=>beep(1040,.1),90);}
-    else{g.streak=0;b.classList.add('bad');beep(200,.15,'triangle',.06);}
-    $('#sp-fb').textContent=(good?(g.streak>=3?'Đúng rồi! Em đúng liên tiếp '+g.streak+' câu! 🔥 ':'Đúng rồi! 🎉 '):'Chưa đúng. Đáp án là: '+q.a+'. ')+q.e;
-    const last=g.i+1>=g.qs.length;$('#sp-next').textContent=last?'Xem kết quả':'Câu tiếp theo';$('#sp-next').hidden=false;$('#sp-next').focus({preventScroll:true});
-  };
-  g.next=()=>{
-    if(!g.locked||spQ!==g)return;g.i++;
-    if(g.i<g.qs.length){render();return;}
-    const stars=g.ok>=9?3:g.ok>=6?2:1;
-    state.qbest=Object.assign({},state.qbest);if(state.qbest.space==null||g.ok>state.qbest.space)state.qbest.space=g.ok;
-    record({unit:'space',step:'Đố vui vũ trụ',acc:g.ok/g.qs.length,wpm:0,chars:0,errs:0,secs:Math.max(5,(performance.now()-g.t0)/1000)});
-    if(stars>=2)cheer(stars);
-    $('#sp-q-game').hidden=true;$('#sp-q-over').hidden=false;$('#sp-hud').textContent='';
-    $('#sp-stars').innerHTML=[1,2,3].map(n=>'<span class="'+(n<=stars?'':'off')+'">⭐</span>').join('');
-    $('#sp-over-title').textContent='Em trả lời đúng '+g.ok+'/'+g.qs.length+' câu!';
-    $('#sp-over-sub').textContent=g.ok===g.qs.length?'Tuyệt vời! Em đúng hết rồi.':'Em xem lại phần Khám phá hoặc chơi lại để được nhiều sao hơn nhé.';
-    spQ=null;
-  };
-  render();
-});}
-document.addEventListener('keydown',e=>{
-  if(screen!=='space'||!spQ||e.ctrlKey||e.metaKey||e.altKey)return;
-  const n=+e.key;if(n>=1&&n<=4&&!spQ.locked){const b=$$('#sp-opts .dvopt')[n-1];if(b)b.click();}
-  else if((e.key==='Enter'||e.key===' ')&&spQ.locked&&document.activeElement!==$('#sp-next')){e.preventDefault();spQ.next();}
-});
 $('#w-go-space').addEventListener('click',showSpace);
-$('#sp-back').addEventListener('click',()=>{spQ=null;showHub();});
+$('#sp-back').addEventListener('click',()=>{spQuiz.reset();showHub();});
+/* Toàn màn hình cho mô hình Hệ Mặt Trời: phủ lên cả cửa sổ, và nếu trình duyệt cho phép thì ẩn luôn thanh trình duyệt. */
+function spFull(on){
+  const sec=$('#s-space'),b=$('#sp-full');
+  on=!!on;if(sec.classList.contains('spfull')===on)return;
+  sec.classList.toggle('spfull',on);document.documentElement.classList.toggle('spfull-on',on);
+  b.setAttribute('aria-pressed',String(on));b.textContent=on?'⛶ Thoát toàn màn hình':'⛶ Toàn màn hình';
+  const de=document.documentElement,fs=document.fullscreenElement||document.webkitFullscreenElement;
+  try{
+    if(on&&!fs){const r=de.requestFullscreen||de.webkitRequestFullscreen;if(r){const p=r.call(de);if(p&&p.catch)p.catch(()=>{});}}
+    else if(!on&&fs){const x=document.exitFullscreen||document.webkitExitFullscreen;if(x){const p=x.call(document);if(p&&p.catch)p.catch(()=>{});}}
+  }catch(e){}
+  if(SP)requestAnimationFrame(()=>SP.resize());
+}
+$('#sp-full').addEventListener('click',e=>{e.currentTarget.blur();spFull(!$('#s-space').classList.contains('spfull'));});
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement))spFull(false);}));
+
+
+/* ================= Lớp Sinh học (dữ liệu, hình SVG và câu đố nằm trong public/body.js) ================= */
+let bioT0=0,bioSys=null,bioSel=null,bioInit=false;
+const bioSeenCount=()=>Object.keys((state.bio&&state.bio.seen)||{}).length;
+function bioLeave(){
+  if(bioT0){const secs=(performance.now()-bioT0)/1000;bioT0=0;if(secs>=15)record({unit:'bio',step:'Lớp Sinh học',acc:1,wpm:0,chars:0,errs:0,secs});}
+}
+const bioSysOf=id=>OplaBody.SYSTEMS.find(x=>x.id===id);
+function bioRenderLists(){
+  const seen=(state.bio&&state.bio.seen)||{};
+  $('#bio-sys').innerHTML=OplaBody.SYSTEMS.map(S=>{const all=S.organs.every(o=>seen[o.id]);
+    return '<button class="chip spb" type="button" data-bsys="'+S.id+'" aria-pressed="'+(bioSys===S.id)+'"><i style="background:'+S.color+'" aria-hidden="true"></i>'+esc(S.icon+' '+S.name)+(all?' ✓':'')+'</button>';}).join('');
+  $$('#bio-sys [data-bsys]').forEach(b=>b.addEventListener('click',()=>bioSetSys(b.dataset.bsys)));
+  const S=bioSysOf(bioSys);
+  $('#bio-organs').innerHTML=S.organs.map(o=>'<button class="chip spb" type="button" data-borg="'+o.id+'" aria-pressed="'+(bioSel===o.id)+'"><i style="background:'+S.color+'" aria-hidden="true"></i>'+esc(o.name)+(seen[o.id]?' ✓':'')+'</button>').join('');
+  $$('#bio-organs [data-borg]').forEach(b=>b.addEventListener('click',()=>bioPick(b.dataset.borg)));
+  const n=bioSeenCount(),tot=OplaBody.ORGANS.length;
+  $('#bio-progress').textContent=n>=tot?'🏅 Em đã khám phá hết '+tot+' bộ phận! Em là bác sĩ nhí.':'Em đã khám phá '+n+'/'+tot+' bộ phận. Chọn một hệ rồi bấm vào từng bộ phận nhé.';
+}
+function bioRenderInfo(){
+  const S=bioSysOf(bioSys),O=bioSel&&S.organs.find(o=>o.id===bioSel),box=$('#bio-info');
+  if(!O){box.innerHTML='<h2>'+esc(S.icon+' '+S.name)+'</h2><p>'+esc(S.intro)+'</p><p class="note">Em bấm vào một bộ phận trên hình hoặc bấm vào tên ở trên để xem.</p>';return;}
+  box.innerHTML='<h2>'+esc(O.name)+'</h2><p class="spkind" style="--c:'+S.color+'">'+esc(S.icon+' '+S.name)+'</p><ul class="spfacts">'+O.facts.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>';
+}
+function bioMarkSvg(){
+  const fig=$('#bio-fig');
+  $$('#bio-fig .bsys').forEach(g=>{const on=g.dataset.sys===bioSys;g.classList.toggle('on',on);g.classList.toggle('has-sel',on&&!!bioSel);});
+  $$('#bio-fig .bo').forEach(g=>g.classList.toggle('sel',g.dataset.organ===bioSel));
+  fig.dataset.sys=bioSys;
+}
+function bioSetSys(id){bioSys=id;bioSel=null;bioMarkSvg();bioRenderLists();bioRenderInfo();beep(520,.06);}
+function bioPick(id){
+  const S=bioSysOf(bioSys);if(!S.organs.some(o=>o.id===id))return;
+  bioSel=id;
+  const seen=Object.assign({},state.bio&&state.bio.seen);
+  if(!seen[id]){seen[id]=1;state.bio=Object.assign({},state.bio,{seen});save();
+    if(Object.keys(seen).length===OplaBody.ORGANS.length){cheer(3);toast('🏅 Em đã khám phá hết các bộ phận!',[],5000);}}
+  beep(660,.08);bioMarkSvg();bioRenderLists();bioRenderInfo();
+}
+function bioTab(which){
+  const q=which==='quiz';
+  $('#bio-explore').hidden=q;$('#bio-quiz').hidden=!q;
+  $('#bio-tab-explore').setAttribute('aria-pressed',String(!q));$('#bio-tab-quiz').setAttribute('aria-pressed',String(q));
+  if(q)bioQuiz.lobby();
+}
+function showBio(){
+  stopAll();show('bio');
+  if(!bioInit){bioInit=true;
+    $('#bio-fig').innerHTML=OplaBody.svg();
+    $('#bio-fig').addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.bo');if(g)bioPick(g.dataset.organ);});
+    $('#bio-fig').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest&&e.target.closest('.bo');if(g){e.preventDefault();bioPick(g.dataset.organ);}});
+    $('#bio-tab-explore').addEventListener('click',()=>bioTab('explore'));$('#bio-tab-quiz').addEventListener('click',()=>bioTab('quiz'));
+    $('#bio-to-explore').addEventListener('click',()=>bioTab('explore'));
+    bioQuiz.init();
+  }
+  bioQuiz.reset();bioT0=bioT0||performance.now();
+  bioSys=bioSys||'circ';bioSel=null;bioMarkSvg();bioRenderLists();bioRenderInfo();bioTab('explore');
+}
+$('#w-go-bio').addEventListener('click',showBio);
+$('#bio-back').addEventListener('click',()=>{bioQuiz.reset();showHub();});
 
 /* ================= Nav & input ================= */
 function exitToHome(){const wasOnline=game&&game.online;stopAll();if(wasOnline){leaveRoomSilently();show('home');setTab('race');}else show('home');}
