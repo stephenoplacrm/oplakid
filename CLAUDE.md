@@ -11,6 +11,7 @@ Render tự deploy mỗi khi có commit vào nhánh `main`.
 - Trang chính (sau khi chọn bé) là Khu vui chơi OplaKid 3D (`#s-world`, `openWorld()` trong `app.js`): một lớp Gõ phím, một lớp Đố vui, một lớp Cờ vua, sân đua, Góc phụ huynh. Có nút và biển bấm được để vào game. Bé đang ở màn nào thì ngồi ở chỗ đó (`presence.act`: learn, chess, race, parent; còn lại đi dạo sân trường).
 - Hồ sơ công khai của bé: bảng `kid_profiles` trong SQLite (biệt danh, con vật, cấp độ gõ phím, Elo, ván thắng hoà thua, đố vui, lần online gần nhất; khoá theo tài khoản và mã hồ sơ, mã gửi cho bé khác chỉ là `hid` băm). Các bé bấm vào nhau để xem (`profile.get`), danh sách "Vừa online" lấy từ `profile.recent`. Dữ liệu do trình duyệt báo lên nên chưa chống gian lận. Xoá khi ba mẹ xoá tài khoản hoặc sau 60 ngày.
 - Kết bạn: bảng `kid_friends` (a gửi lời mời cho b, state 0 chờ, 1 là bạn bè; khoá theo `userId:pid` như `kid_profiles`). Phải được đồng ý mới thành bạn; bạn bè mời nhau chơi cờ qua `friend.invite` (ván riêng `priv` trong `chessgames.js`, không hiện ở danh sách chờ hay khung chat). Không có nhắn tin tự do.
+- Lớp Vũ trụ (`#s-space`, `showSpace()` trong `app.js`; dữ liệu, câu đố và hình 3D ở `public/space.js`, dùng chung `window.OplaSpace` và `require`): chế độ Khám phá có Hệ Mặt Trời 3D (Mặt Trời và 8 hành tinh, kéo để xoay, bấm vào hành tinh để xem thẻ thông tin; hình không đúng tỉ lệ và có ghi chú cho bé) và chế độ Đố vui vũ trụ (10 câu mỗi lượt, 4 dễ, 4 vừa, 2 khó, từ kho `QUIZ` trong `space.js`). Tiến độ lưu trong hồ sơ bé: `state.space.seen` (các hành tinh đã bấm xem) và `state.qbest.space` (kỷ lục đố vui). Chưa có phòng học 3D trong sân trường, chỉ có nút "Lớp Vũ trụ" ở Khu vui chơi. Khi thêm số liệu hoặc câu đố: kiểm tra bằng `node tests/space.test.js`, số liệu thiên văn phải chính xác, câu ngắn cho trẻ lớp 1, lời giải không nằm trong câu hỏi.
 - `public/index.html`, `public/app.css`, `public/app.js`: toàn bộ giao diện, JavaScript thuần, không có bước build.
 - Cấp độ 6 đến 10 gõ tiếng Việt: bé dùng bộ gõ tiếng Việt có sẵn của máy (ô `#vn-input`); ứng dụng chỉ so chữ, không tự ghép dấu. Kho chữ tiếng Việt nằm trong `app.js` (`VN`). Không thêm file JS riêng cho phần này.
 - Lớp học chữ (trong lớp Đố vui, `lopPlay()` trong `app.js`): kho câu hỏi là file chữ `public/lop-hoc-chu.txt` (không phải JS), tải khi bé chơi; kiểm tra bằng `node tests/lopchu.test.js`. Lấy ý tưởng và một phần câu hỏi (Lịch sử, Tiếng Anh, Tiếng kêu, Từ trái nghĩa) từ github.com/workaipvlinh-byte/lop-hoc-chu theo giấy phép MIT, xem `THIRD-PARTY-LICENSES.md`; không dùng ảnh hay mã giao diện của họ (ảnh không thuộc MIT). Khi thêm câu hỏi: không có chuyện người lớn, không lộ đáp án trong gợi ý.
@@ -31,7 +32,7 @@ Render tự deploy mỗi khi có commit vào nhánh `main`.
 ## Kiểm tra trước khi mở pull request
 ```bash
 npm ci
-node --check server.js && node --check races.js && node --check chessgames.js && node --check public/app.js && node --check public/chess.js
-node tests/chess.test.js && node tests/lopchu.test.js
+node --check server.js && node --check races.js && node --check chessgames.js && node --check public/app.js && node --check public/chess.js && node --check public/space.js
+node tests/chess.test.js && node tests/lopchu.test.js && node tests/space.test.js
 APP_ORIGIN=http://localhost:3000 node server.js   # mở http://localhost:3000, đăng ký, học 1 bài, đua với máy
 ```

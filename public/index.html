@@ -68,6 +68,45 @@
       <div class="bdtoast" id="bd-toast" hidden></div>
     </section>
 
+    <section id="s-space" hidden>
+      <div class="playbar">
+        <button class="pill" id="sp-back" type="button">Về khu vui chơi <kbd>Esc</kbd></button>
+        <div class="hud" id="sp-hud"></div>
+        <div class="toggles"><button class="tg tg-sound" type="button" aria-label="Âm thanh" aria-pressed="true">🔊</button></div>
+      </div>
+      <h1 class="oneline">🪐 Lớp Vũ trụ</h1>
+      <div class="sptabs" role="tablist" aria-label="Chọn hoạt động">
+        <button class="chip" id="sp-tab-explore" type="button" role="tab" aria-pressed="true">🪐 Khám phá Hệ Mặt Trời</button>
+        <button class="chip" id="sp-tab-quiz" type="button" role="tab" aria-pressed="false">❓ Đố vui vũ trụ</button>
+      </div>
+      <div id="sp-explore">
+        <p class="note" id="sp-progress"></p>
+        <div class="spstage"><canvas id="sp-cv" aria-label="Hệ Mặt Trời 3D: Mặt Trời và 8 hành tinh"></canvas><div class="bdhint" id="sp-hint">Kéo để xoay. Lăn chuột hoặc chụm hai ngón để phóng to. Bấm vào hành tinh để xem.</div></div>
+        <div class="splist" id="sp-list" role="group" aria-label="Chọn hành tinh"></div>
+        <div class="dvcard spinfo" id="sp-info" aria-live="polite"></div>
+        <p class="note">Hình chỉ để xem cho vui: nếu vẽ đúng tỉ lệ thì các hành tinh nhỏ xíu và ở rất xa nhau. Các hành tinh đi quanh Mặt Trời theo tốc độ gần đúng, hành tinh càng xa đi càng chậm.</p>
+      </div>
+      <div id="sp-quiz" hidden>
+        <div id="sp-q-lobby" class="clobby">
+          <p class="note">Mỗi lần có 10 câu: 4 câu dễ, 4 câu vừa, 2 câu khó. Em đọc kỹ rồi chọn đáp án đúng nhé. Nếu chưa biết, em quay lại phần Khám phá để tìm câu trả lời.</p>
+          <button class="btn primary" id="sp-q-play" type="button">▶ Chơi</button>
+          <p class="note" id="sp-q-best"></p>
+        </div>
+        <div id="sp-q-game" class="dvcard" hidden>
+          <h2 id="sp-q" class="dvq"></h2>
+          <div id="sp-opts" class="dvopts"></div>
+          <p id="sp-fb" class="dvfb" aria-live="polite"></p>
+          <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="sp-next" type="button" hidden>Câu tiếp theo</button></div>
+          <p class="note">Bấm vào đáp án hoặc nhấn phím 1, 2, 3, 4.</p>
+        </div>
+        <div id="sp-q-over" class="cover" hidden>
+          <div class="stars" id="sp-stars"></div>
+          <h2 id="sp-over-title"></h2><p id="sp-over-sub"></p>
+          <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="sp-again" type="button">Chơi tiếp</button><button class="btn" id="sp-to-explore" type="button">Về khám phá</button></div>
+        </div>
+      </div>
+    </section>
+
     <section id="s-quiz" hidden>
       <div class="playbar">
         <button class="pill" id="q-back" type="button">Về khu vui chơi <kbd>Esc</kbd></button>
@@ -352,6 +391,7 @@
       <div class="goclass">
         <button class="classbtn" id="w-go-typing" type="button"><span class="cico" aria-hidden="true">⌨️</span><b>Lớp Gõ phím</b><span class="crec" id="w-typing-rec"></span></button>
         <button class="classbtn" id="w-go-quiz" type="button"><span class="cico" aria-hidden="true">🧩</span><b>Lớp Đố vui</b><span class="crec" id="w-quiz-rec">Đố vui và ô chữ</span></button>
+        <button class="classbtn" id="w-go-space" type="button"><span class="cico" aria-hidden="true">🪐</span><b>Lớp Vũ trụ</b><span class="crec" id="w-space-rec">Hệ Mặt Trời và các hành tinh</span></button>
         <button class="classbtn" id="w-go-build" type="button"><span class="cico" aria-hidden="true">🏗</span><b>Xây nhà</b><span class="crec">Xây nhà, xe, con vật bằng khối</span></button>
         <button class="classbtn" id="w-go-chess" type="button"><span class="cico" aria-hidden="true">♞</span><b>Lớp Cờ vua</b><span class="crec" id="w-chess-rec"></span></button>
       </div>
@@ -527,6 +567,7 @@
 </div>
 
 <script src="/chess.js" defer></script>
+<script src="/space.js" defer></script>
 <script src="/app.js" defer></script>
 </body>
 </html>
