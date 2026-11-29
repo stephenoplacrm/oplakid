@@ -50,11 +50,30 @@ async function loadUsers(){
       const btn=(t,fn,cls)=>{const b=document.createElement('button');b.type='button';b.className='chip'+(cls?' '+cls:'');b.textContent=t;b.addEventListener('click',async()=>{b.disabled=true;try{await fn();}catch(e){alert(e.message);}b.disabled=false;});td.appendChild(b);};
       btn(u.disabled?'Mở khoá':'Khoá',async()=>{if(!u.disabled&&!confirm('Khoá tài khoản '+u.email+'? Người này sẽ bị đăng xuất và không đăng nhập được.'))return;await api('POST','/api/admin/users/'+u.id+'/disable',{disabled:!u.disabled});await refresh();});
       btn('Đăng xuất mọi máy',async()=>{if(!confirm('Đăng xuất '+u.email+' khỏi mọi thiết bị?'))return;await api('POST','/api/admin/users/'+u.id+'/logout');await refresh();});
+      btn('Thiết bị',()=>loadSessions(u));
       btn('Link đặt mật khẩu',async()=>{const r2=await api('POST','/api/admin/users/'+u.id+'/reset-link');$('#a-link-who').textContent=u.email;$('#a-link').value=r2.link;$('#a-link-box').hidden=false;$('#a-link').focus();$('#a-link').select();await loadStats();});
       btn('Xoá',async()=>{const t=prompt('Xoá vĩnh viễn tài khoản này cùng hồ sơ của '+u.kids+' bé? Gõ lại email để xác nhận:\n'+u.email);if(t===null)return;await api('DELETE','/api/admin/users/'+u.id,{confirm:t});await refresh();},'danger');
     }
     tr.appendChild(td);tb.appendChild(tr);
   });
+}
+function uaName(ua){
+  if(!ua)return 'Không rõ';
+  const b=/Edg\//.test(ua)?'Edge':/OPR\/|Opera/.test(ua)?'Opera':/CriOS|Chrome\//.test(ua)?'Chrome':/FxiOS|Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'Trình duyệt khác';
+  const o=/iPad/.test(ua)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac OS X|Macintosh/.test(ua)?'macOS':/CrOS/.test(ua)?'Chromebook':/Linux/.test(ua)?'Linux':'máy khác';
+  return b+' · '+o;
+}
+async function loadSessions(u){
+  const r=await api('GET','/api/admin/users/'+u.id+'/sessions'),box=$('#a-sess'),list=$('#a-sess-list');
+  $('#a-sess-who').textContent=u.email;$('#a-sess-days').textContent=r.days;list.innerHTML='';
+  if(!r.items.length)list.textContent='Chưa có lần đăng nhập nào được ghi lại.';
+  r.items.forEach(x=>{
+    const tr=document.createElement('tr');
+    [uaName(x.ua),x.ip,x.lastIp===x.ip?'—':x.lastIp,fmt(x.createdAt),ago(x.seenAt),x.active?'Đang đăng nhập':'Đã thoát'].forEach((t,i)=>{const td=document.createElement('td');td.textContent=t;if(i===0)td.title=x.ua;tr.appendChild(td);});
+    list.appendChild(tr);
+  });
+  box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  await loadStats();
 }
 async function refresh(){await Promise.all([loadStats(),loadUsers()]);}
 $('#a-search').addEventListener('submit',e=>{e.preventDefault();query=e.currentTarget.q.value.trim();page=0;loadUsers().catch(err=>{$('#a-msg').textContent=err.message;});});

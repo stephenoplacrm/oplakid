@@ -42,6 +42,13 @@
       <div class="btns" style="justify-content:flex-start;margin-top:10px">
         <button class="btn" id="a-prev" type="button">← Trước</button><span class="note" id="a-page" style="margin:0"></span><button class="btn" id="a-next" type="button">Sau →</button>
       </div>
+      <div class="sharebox" id="a-sess" hidden>
+        <p style="margin:0 0 4px">Thiết bị và IP đăng nhập của <b id="a-sess-who"></b> (giữ <span id="a-sess-days"></span> ngày, không lưu mã cookie). Rê chuột lên tên trình duyệt để xem đầy đủ.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Thiết bị</th><th>IP lúc đăng nhập</th><th>IP gần nhất (nếu khác)</th><th>Đăng nhập lúc</th><th>Online gần nhất</th><th>Phiên</th></tr></thead>
+          <tbody id="a-sess-list"></tbody>
+        </table></div>
+      </div>
       <div class="sharebox" id="a-link-box" hidden>
         <p style="margin:0 0 4px">Link đặt lại mật khẩu cho <b id="a-link-who"></b> (dùng được 1 lần, hết hạn sau 60 phút). Gửi riêng cho ba mẹ đó:</p>
         <input class="textin" id="a-link" readonly style="width:100%" aria-label="Link đặt lại mật khẩu">
