@@ -442,7 +442,7 @@ function doneBtn(stage,fn){const b=document.createElement('button');b.type='butt
 const GTAG={bubble:v=>v+' bóng',frog:v=>v+' giây',quiz:v=>v+'/10',mole:v=>v+' chú chuột',rocket:v=>v+' từ',scramble:v=>v+'/8',dragon:v=>'còn '+v+' bạn'};
 
 /* ================= Storage ================= */
-const DEFAULTS={build:null,space:{seen:{}},bio:{seen:{}},qbest:{},chess:{w:0,l:0,d:0,elo:500,n:0},avatar:'🐯',nick:'',sound:true,music:true,speak:true,chat:true,look:null,limit:45,certs:{},exams:{},tipHands:false,kbFull:false,unlockAll:false,updatedAt:0,sessions:[],miss:{},ghosts:{},best:{},bestWpm:{},gbest:{},gdur:{}};
+const DEFAULTS={build:null,space:{seen:{}},bio:{seen:{}},sci:{seen:{}},qbest:{},chess:{w:0,l:0,d:0,elo:500,n:0},avatar:'🐯',nick:'',sound:true,music:true,speak:true,chat:true,look:null,limit:45,certs:{},exams:{},tipHands:false,kbFull:false,unlockAll:false,updatedAt:0,sessions:[],miss:{},ghosts:{},best:{},bestWpm:{},gbest:{},gdur:{}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function readJSON(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
@@ -624,7 +624,7 @@ function needFull(){
 }
 function show(name){
   screen=name;
-  ['bio','space','build','quiz','chess','home','play','game','results','parent','online','login','world','auth','cert'].forEach(s=>$('#s-'+s).hidden=s!==name);
+  ['sci','bio','space','build','quiz','chess','home','play','game','results','parent','online','login','world','auth','cert'].forEach(s=>$('#s-'+s).hidden=s!==name);
   $('#deck').hidden=!(name==='home'||name==='play'||name==='game');
   $('#home-bottom').hidden=name!=='home';
   ensureKB(needFull());
@@ -633,6 +633,7 @@ function show(name){
   if(name!=='space'&&typeof spFull==='function')spFull(false);
   if(name!=='space'&&spT0)spLeave();
   if(name!=='bio'&&bioT0)bioLeave();
+  if(name!=='sci'&&sciT0)sciLeave();
   if(name!=='build'&&typeof bdFull==='function')bdFull(false);
   if(name==='world')renderWorldButtons();
   syncChatWrap();
@@ -661,7 +662,7 @@ function fmtClock(s){s=Math.ceil(s);return Math.floor(s/60)+':'+String(s%60).pad
 function todayMin(){const d=new Date().toDateString();return state.sessions.filter(s=>new Date(s.t).toDateString()===d).reduce((a,s)=>a+s.secs/60,0);}
 function modeName(s){
   if(s.unit==='build')return 'Xây nhà';
-  if(s.unit==='space'||s.unit==='bio')return s.step;
+  if(s.unit==='space'||s.unit==='bio'||s.unit==='sci')return s.step;
   if(s.unit==='quiz')return s.step;
   if(s.unit==='chess')return 'Cờ vua: '+s.step;
   if(s.unit==='race'&&s.step==='online')return 'Đua với bạn';
@@ -2449,6 +2450,7 @@ function handleShortcut(e){
   if(screen==='build'&&e.key==='Escape'){if($('#s-build').classList.contains('bdfull'))bdFull(false);else $('#bd-back').click();return true;}
   if(screen==='space'&&e.key==='Escape'){if($('#s-space').classList.contains('spfull'))spFull(false);else $('#sp-back').click();return true;}
   if(screen==='bio'&&e.key==='Escape'){$('#bio-back').click();return true;}
+  if(screen==='sci'&&e.key==='Escape'){$('#sci-back').click();return true;}
   return false;
 }
 
@@ -2552,6 +2554,8 @@ function renderWorldButtons(){
   $('#w-chess-rec').textContent=eloTxt(chessElo())+((r.w+r.l+r.d)?' · Thắng '+r.w+' · Thua '+r.l:'');
   $('#w-typing-rec').textContent='Đã xong '+done+'/'+FLAT.length+' bài';
   const sb=(state.qbest||{}).space,sn=spSeenCount();
+  const sn2=sciSeenCount(),sb2=(state.qbest||{}).sci;
+  $('#w-sci-rec').textContent=sn2||sb2!=null?'Đã khám phá '+sn2+'/'+OplaScience.TOPICS.length+' chủ đề'+(sb2!=null?' · Đố vui '+sb2+'/10':''):'Nước, lực, cây cối, con vật';
   const bn=bioSeenCount(),bb=(state.qbest||{}).bio;
   $('#w-bio-rec').textContent=bn||bb!=null?'Đã khám phá '+bn+'/'+OplaBody.ORGANS.length+' bộ phận'+(bb!=null?' · Đố vui '+bb+'/10':''):'Cơ thể người';
   $('#w-space-rec').textContent=sn||sb!=null?'Đã khám phá '+sn+'/8 hành tinh'+(sb!=null?' · Đố vui '+sb+'/10':''):'Hệ Mặt Trời và các hành tinh';
@@ -4155,12 +4159,13 @@ function makeClassQuiz(o){
   return api;
 }
 document.addEventListener('keydown',e=>{
-  if(!clsQ||(screen!=='space'&&screen!=='bio')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(!clsQ||(screen!=='space'&&screen!=='bio'&&screen!=='sci')||e.ctrlKey||e.metaKey||e.altKey)return;
   const n=+e.key,nx=$('#'+clsQ.p+'-next');
   if(n>=1&&n<=4&&!clsQ.locked){const b=$$('#'+clsQ.p+'-opts .dvopt')[n-1];if(b)b.click();}
   else if((e.key==='Enter'||e.key===' ')&&clsQ.locked&&document.activeElement!==nx){e.preventDefault();clsQ.next();}
 });
 const spQuiz=makeClassQuiz({p:'sp',key:'space',unit:'space',step:'Đố vui vũ trụ',none:'Em chưa chơi đố vui vũ trụ.',build:()=>OplaSpace.buildQuiz()});
+const sciQuiz=makeClassQuiz({p:'sci',key:'sci',unit:'sci',step:'Đố vui khoa học',none:'Em chưa chơi đố vui khoa học.',build:()=>OplaScience.buildQuiz()});
 const bioQuiz=makeClassQuiz({p:'bio',key:'bio',unit:'bio',step:'Đố vui cơ thể người',none:'Em chưa chơi đố vui cơ thể.',build:()=>OplaBody.buildQuiz()});
 
 /* ================= Lớp Vũ trụ (dữ liệu, câu đố và hình 3D nằm trong public/space.js) ================= */
@@ -4301,6 +4306,58 @@ function showBio(){
 }
 $('#w-go-bio').addEventListener('click',showBio);
 $('#bio-back').addEventListener('click',()=>{bioQuiz.reset();showHub();});
+
+
+/* ================= Lớp Khoa học (chủ đề, hoạt động và câu đố nằm trong public/science.js) ================= */
+let sciT0=0,sciCur=null,sciStop=null,sciInit=false;
+const sciSeenCount=()=>Object.keys((state.sci&&state.sci.seen)||{}).length;
+function sciLeave(){
+  if(sciStop){sciStop();sciStop=null;}
+  if(sciT0){const secs=(performance.now()-sciT0)/1000;sciT0=0;if(secs>=15)record({unit:'sci',step:'Lớp Khoa học',acc:1,wpm:0,chars:0,errs:0,secs});}
+}
+function sciMark(id){
+  const seen=Object.assign({},state.sci&&state.sci.seen);
+  if(seen[id])return;
+  seen[id]=1;state.sci=Object.assign({},state.sci,{seen});save();
+  if(Object.keys(seen).length===OplaScience.TOPICS.length){cheer(3);toast('🏅 Em đã khám phá hết các chủ đề khoa học!',[],5000);}
+  sciRenderTopics();
+}
+function sciRenderTopics(){
+  const seen=(state.sci&&state.sci.seen)||{};
+  $('#sci-topics').innerHTML=OplaScience.TOPICS.map(T=>'<button class="chip spb" type="button" data-sct="'+T.id+'" aria-pressed="'+(sciCur===T.id)+'"><i style="background:'+T.color+'" aria-hidden="true"></i>'+esc(T.icon+' '+T.name)+(seen[T.id]?' ✓':'')+'</button>').join('');
+  $$('#sci-topics [data-sct]').forEach(b=>b.addEventListener('click',()=>sciOpen(b.dataset.sct)));
+  const n=sciSeenCount(),tot=OplaScience.TOPICS.length;
+  $('#sci-progress').textContent=n>=tot?'🏅 Em đã khám phá hết '+tot+' chủ đề! Em là nhà khoa học nhí.':'Em đã khám phá '+n+'/'+tot+' chủ đề. Chọn một chủ đề rồi thử chơi nhé.';
+}
+function sciOpen(id){
+  const T=OplaScience.TOPICS.find(x=>x.id===id);if(!T)return;
+  if(sciStop){sciStop();sciStop=null;}
+  sciCur=id;
+  $('#sci-title').textContent=T.icon+' '+T.name;$('#sci-intro').textContent=T.intro;$('#sci-actnote').textContent='👉 '+T.act;
+  $('#sci-facts').innerHTML=T.facts.map(f=>'<li>'+esc(f)+'</li>').join('');
+  const host=$('#sci-act');host.innerHTML='';
+  sciStop=OplaScience.mount(id,host,{touch:()=>{beep(600,.05);sciMark(id);}});
+  sciRenderTopics();
+}
+function sciTab(which){
+  const q=which==='quiz';
+  $('#sci-explore').hidden=q;$('#sci-quiz').hidden=!q;
+  $('#sci-tab-explore').setAttribute('aria-pressed',String(!q));$('#sci-tab-quiz').setAttribute('aria-pressed',String(q));
+  if(q){if(sciStop){sciStop();sciStop=null;}sciQuiz.lobby();}
+  else sciOpen(sciCur||OplaScience.TOPICS[0].id);
+}
+function showSci(){
+  stopAll();show('sci');
+  if(!sciInit){sciInit=true;
+    $('#sci-tab-explore').addEventListener('click',()=>sciTab('explore'));$('#sci-tab-quiz').addEventListener('click',()=>sciTab('quiz'));
+    $('#sci-to-explore').addEventListener('click',()=>sciTab('explore'));
+    sciQuiz.init();
+  }
+  sciQuiz.reset();sciT0=sciT0||performance.now();
+  sciTab('explore');
+}
+$('#w-go-sci').addEventListener('click',showSci);
+$('#sci-back').addEventListener('click',()=>{sciQuiz.reset();showHub();});
 
 /* ================= Nav & input ================= */
 function exitToHome(){const wasOnline=game&&game.online;stopAll();if(wasOnline){leaveRoomSilently();show('home');setTab('race');}else show('home');}

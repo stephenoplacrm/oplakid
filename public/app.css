@@ -773,3 +773,55 @@ html.spfull-on,html.spfull-on body{overflow:hidden}
 .bsys.has-sel .bo:not(.sel){opacity:.3}
 .bo.sel{filter:drop-shadow(0 0 4px #ffcf33) drop-shadow(0 0 2px #fff)}
 .bo:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* Lớp Khoa học */
+.sci-act{margin:6px 0;font-weight:800;color:var(--ink)}
+.sci-stage{margin:10px 0;max-width:720px}
+.sci-h3{margin:14px 0 4px;color:var(--ink);font-size:clamp(18px,3.6vw,22px)}
+.sci-btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.sci-svg{display:block;width:100%;height:auto;border:3px solid var(--line);border-radius:16px;background:#cfeaff}
+.sci-cap{margin:8px 0;min-height:1.6em;font-weight:700;color:var(--ink);font-size:clamp(16px,3.3vw,20px);line-height:1.4}
+.sci-two{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:14px;align-items:start}
+@media(max-width:620px){.sci-two{grid-template-columns:1fr}}
+.chip.ok,.chip.ok:disabled{border-color:var(--c-middle);background:color-mix(in srgb,var(--c-middle) 20%,var(--paper));opacity:1}
+.chip.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--paper))}
+/* nước */
+.ws{opacity:.2;transition:opacity .4s}
+.ws.on{opacity:1}
+.ws .drop{animation:sci-fall 1s linear infinite}
+.ws .drop.d2{animation-delay:.45s}
+@keyframes sci-fall{from{transform:translateY(-14px);opacity:.1}50%{opacity:1}to{transform:translateY(16px);opacity:.1}}
+/* ma sát */
+.fric-track{position:relative;height:96px;border-radius:14px;border:3px solid var(--line);overflow:hidden;background:#dff1ff}
+.fric-track::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38px;background:var(--surf,#ddd)}
+.fric-track[data-surf=ice]{--surf:repeating-linear-gradient(115deg,#e8f6ff 0 14px,#cfeaff 14px 18px)}
+.fric-track[data-surf=wood]{--surf:repeating-linear-gradient(0deg,#c58c4f 0 8px,#b57a3e 8px 10px)}
+.fric-track[data-surf=carpet]{--surf:radial-gradient(circle,#7a4a2a 1.5px,transparent 2px) 0 0/8px 8px,#a2663a}
+.fric-track[data-surf=sand]{--surf:radial-gradient(circle,#b8963f 1.5px,transparent 2px) 0 0/6px 6px,#e8cd85}
+.fric-box{position:absolute;left:6px;bottom:34px;font-size:40px;line-height:1;z-index:1}
+.fric-meter{height:14px;border-radius:999px;background:var(--paper);border:2px solid var(--line);margin-top:8px;overflow:hidden}
+.fric-meter i{display:block;height:100%;width:0;background:#e0722f}
+/* thực vật */
+.pp{cursor:pointer;transition:opacity .2s}
+.pp:hover{filter:brightness(1.1)}
+.pp.sel{filter:drop-shadow(0 0 5px #ffcf33) drop-shadow(0 0 2px #fff)}
+.pp:focus-visible{outline:3px solid var(--ink)}
+.sci-life{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sci-life i{font-style:normal;font-weight:800;color:var(--muted)}
+.life{display:grid;justify-items:center;gap:2px;padding:8px 12px;border:3px solid var(--line);border-radius:14px;background:var(--paper);color:var(--text)}
+.life span{font-size:30px;line-height:1}.life b{font-size:14px}
+.life[aria-pressed=true]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--paper))}
+/* động vật, chuỗi thức ăn */
+.anim-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0}
+.anim-emoji{font-size:clamp(56px,14vw,84px);line-height:1}
+.anim-card b{font-size:clamp(20px,4vw,26px);color:var(--ink)}
+.chain-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:50px;margin:6px 0;font-size:clamp(17px,3.4vw,22px);font-weight:800;color:var(--ink)}
+.chain-line i{font-style:normal;font-size:24px}
+.chain-sun{font-size:34px}
+.chain-node{padding:6px 12px;border:3px solid var(--c-middle);border-radius:14px;background:var(--paper)}
+/* rắn lỏng khí, ánh sáng */
+.matter-cv{display:block;width:100%;max-width:520px;height:auto;border:3px solid var(--line);border-radius:16px;background:#eaf6ff}
+.matter-ctl{display:flex;align-items:center;gap:10px;margin:10px 0;max-width:520px;font-size:26px}
+.matter-ctl input{flex:1;min-width:0}
+.matter-read{margin:4px 0;font-size:clamp(18px,3.6vw,22px);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.ws .drop{animation:none}.ws{transition:none}}
