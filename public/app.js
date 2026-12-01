@@ -2976,7 +2976,49 @@ A word that describes a verb is an ...|adverb|noun|pronoun|article|3
 "I'm" is short for ...|I am|I will|I have|I do|3
 "Delicious" means very ...|tasty|noisy|heavy|late|3
 The sun rises in the ...|east|west|north|south|3
-Which one is a continent?|Asia|France|Tokyo|Nile|3`);
+Which one is a continent?|Asia|France|Tokyo|Nile|3
+What color is a banana?|yellow|blue|red|black|1
+What color is snow?|white|green|brown|pink|1
+How many eyes do you have?|two|one|three|five|1
+A fish lives in ...|water|a nest|a tree|a bed|1
+We eat soup with a ...|spoon|pen|key|book|1
+Which one is a color?|red|run|jump|eat|1
+A ... says quack.|duck|dog|cat|cow|1
+I hear with my ...|ears|eyes|nose|feet|1
+Which animal has a very long neck?|giraffe|rabbit|frog|snake|1
+Which one is a day of the week?|Monday|April|winter|morning|1
+We use scissors to cut ...|paper|water|air|milk|1
+How many fingers are on one hand?|five|four|six|ten|1
+Which one is a toy?|ball|bread|rice|soap|1
+A baby dog is a ...|puppy|kitten|calf|chick|1
+What is 5 + 4?|nine|eight|ten|seven|2
+The opposite of "hot" is ...|cold|warm|dry|sunny|2
+She ... a cat.|has|have|are|do|2
+What falls from the clouds when it rains?|water|sand|leaves|stones|2
+Which one is a season?|summer|Monday|morning|Sunday|2
+"Big" and "large" mean ...|the same|the opposite|a number|a color|2
+Which word is a noun?|table|quickly|run|happy|2
+Which letter is a vowel?|E|B|D|T|2
+My father's brother is my ...|uncle|aunt|cousin|sister|2
+What do you say in the morning?|Good morning!|Good night!|Goodbye!|Sorry!|2
+Which animal lives on a farm?|sheep|tiger|panda|monkey|2
+How many months are in a year?|twelve|ten|eleven|thirteen|2
+The plural of "dog" is ...|dogs|doges|dogies|dogen|2
+Which one is a shape?|circle|banana|pencil|window|2
+Which word is spelled correctly?|friend|freind|frend|frined|3
+The past of "eat" is ...|ate|eated|eaten|eating|3
+The opposite of "always" is ...|never|often|usually|sometimes|3
+"Enormous" means ...|very big|very small|very old|very slow|3
+What is the capital of Vietnam?|Hanoi|Hue|Da Nang|Can Tho|3
+Which planet is closest to the Sun?|Mercury|Venus|Earth|Mars|3
+A group of fish is called a ...|school|herd|flock|pack|3
+An animal that eats only plants is a ...|herbivore|carnivore|predator|hunter|3
+The word "quickly" is an ...|adverb|adjective|noun|article|3
+The past of "buy" is ...|bought|buyed|boughten|buying|3
+He is the ... student in the class.|best|good|well|more good|3
+Which word means the same as "begin"?|start|stop|finish|end|3
+I look forward ... meeting you.|to|at|on|for|3
+Which one is a synonym of "happy"?|glad|sad|angry|tired|3`);
 const QV=parseQ(`Con vật nào kêu "gâu gâu"?|con chó|con mèo|con gà|con vịt|1
 Quả nào có màu vàng?|quả chuối|quả cà chua|quả nho|quả dâu|1
 Mặt trời mọc ở hướng nào?|hướng đông|hướng tây|hướng nam|hướng bắc|1
@@ -3042,7 +3084,51 @@ Số lớn nhất có hai chữ số là ...|99|98|100|90|3
 Một nửa của 18 là ...|9|8|6|12|3
 Từ trái nghĩa với "dũng cảm" là ...|nhút nhát|mạnh mẽ|thông minh|vui vẻ|3
 Từ đồng nghĩa với "to lớn" là ...|khổng lồ|nhỏ bé|thấp bé|ngắn ngủi|3
-Con vật nào thuộc loài thú?|con cá voi|con cá mập|con cá rô|con tôm|3`);
+Con vật nào thuộc loài thú?|con cá voi|con cá mập|con cá rô|con tôm|3
+Con vật nào kêu "meo meo"?|con mèo|con chó|con gà|con bò|1
+Quả nào có màu đỏ?|quả cà chua|quả chuối|lá cây|quả dưa chuột|1
+Bầu trời ban ngày thường có màu gì?|màu xanh|màu đen|màu nâu|màu hồng|1
+Mùa nào lạnh nhất?|mùa đông|mùa hè|mùa thu|mùa xuân|1
+Em đánh răng bằng gì?|bàn chải|cái lược|cái thìa|cái khăn|1
+Em đựng sách vở trong cái gì?|cái cặp|cái nồi|cái chảo|cái giỏ cá|1
+Con vật nào sống trên cây và thích ăn chuối?|con khỉ|con cá|con rùa|con cua|1
+Con vật nào có hai chân và biết gáy?|con gà trống|con chó|con mèo|con cá|1
+Cầu vồng có mấy màu?|bảy màu|hai màu|ba màu|mười màu|1
+Em rửa tay bằng gì cho sạch?|nước và xà phòng|cát|bùn|dầu|1
+Đèn giao thông màu nào báo phải dừng lại?|đèn đỏ|đèn xanh|đèn trắng|đèn tím|1
+Em ngủ ở trên cái gì?|cái giường|cái bàn|cái ghế|cái tủ|1
+"Chị ngã, em ___"|nâng|cười|chạy|ngồi|2
+"Lá lành đùm lá ___"|rách|vàng|xanh|to|2
+"Có chí thì ___"|nên|hỏng|thôi|buồn|2
+"Thương người như thể thương ___"|thân|nhà|ta|bạn|2
+Ngày Quốc tế Thiếu nhi là ngày nào?|1 tháng 6|1 tháng 5|20 tháng 11|8 tháng 3|2
+Ngày Nhà giáo Việt Nam là ngày nào?|20 tháng 11|8 tháng 3|1 tháng 6|2 tháng 9|2
+Ngày Quốc tế Phụ nữ là ngày nào?|8 tháng 3|1 tháng 6|2 tháng 9|30 tháng 4|2
+Cố đô Huế nằm ở miền nào?|miền Trung|miền Bắc|miền Nam|Tây Nguyên|2
+Cầu Rồng nằm ở thành phố nào?|Đà Nẵng|Hà Nội|Cần Thơ|Hải Phòng|2
+Chùa Một Cột ở thành phố nào?|Hà Nội|Huế|Đà Nẵng|Cần Thơ|2
+Từ nào chỉ màu sắc?|xanh lam|chạy nhảy|nhanh nhẹn|to lớn|2
+Từ nào chỉ hoạt động?|chạy|xinh|đỏ|cao|2
+8 x 7 = ?|56|54|63|48|2
+72 : 8 = ?|9|8|7|12|2
+Nước đá tan ra thì thành gì?|nước|khói|cát|đất|2
+Cây cần gì để lớn lên?|nước và ánh sáng|đá và cát|dầu và lửa|giấy và kéo|2
+"Tay làm hàm ___"|nhai|nghỉ|đau|ngủ|3
+"Nhanh như ___"|cắt|rùa|ốc|trâu|3
+"Khỏe như ___"|voi|thỏ|mèo|gà|3
+"Đen như ___"|than|tuyết|sữa|bông|3
+Từ nào là danh từ?|cái bàn|chạy|đẹp|nhanh|3
+Từ nào là tính từ?|xinh xắn|đọc|quyển vở|ngôi nhà|3
+Trong câu "Mẹ em đang nấu cơm.", từ nào chỉ hoạt động?|nấu|mẹ|em|cơm|3
+Ai đã nhổ tre đánh giặc Ân trong truyện cổ tích?|Thánh Gióng|Sơn Tinh|Chử Đồng Tử|Lạc Long Quân|3
+Ai đã làm ra bánh chưng dâng vua Hùng?|Lang Liêu|Sơn Tinh|Thánh Gióng|Mai An Tiêm|3
+Ai là người trồng ra quả dưa hấu trong truyện cổ tích?|Mai An Tiêm|Lang Liêu|Thạch Sanh|Chử Đồng Tử|3
+Trong truyện Thạch Sanh, vật nào ăn mãi không hết?|niêu cơm|cây đàn|cung tên|chiếc rìu|3
+Biển Đông nằm ở phía nào của Việt Nam?|phía Đông|phía Tây|phía Bắc|phía Nam|3
+Nước nào ở phía bắc, giáp Việt Nam?|Trung Quốc|Lào|Campuchia|Thái Lan|3
+Hình chữ nhật dài 6 cm, rộng 4 cm. Chu vi là ...|20 cm|10 cm|24 cm|14 cm|3
+Hình chữ nhật dài 7 cm, rộng 3 cm. Diện tích là ...|21 cm²|20 cm²|10 cm²|24 cm²|3
+Số nào chia hết cho 2?|48|45|37|51|3`);
 /* ô chữ: đáp án|gợi ý (mức tính theo độ dài đáp án) */
 const parseX=t=>t.trim().split('\n').map(l=>{const a=l.split('|');return {w:a[0],c:a[1]};});
 const XE=parseX(`CAT|A pet that says meow
@@ -3114,7 +3200,17 @@ FOOTBALL|Players kick this ball
 SHOULDER|It is between your neck and arm
 PRINCESS|A king's daughter
 KANGAROO|An animal from Australia that jumps
-CALENDAR|It shows days and months`);
+CALENDAR|It shows days and months
+BREAD|We eat it with butter
+CHAIR|You sit on it
+CLOCK|It shows the time
+RIVER|Water that flows to the sea
+SHEEP|A farm animal with wool
+SNAKE|A long animal with no legs
+TRAIN|It runs on rails
+SPOON|You eat soup with it
+SHOE|You wear it on your foot
+FROG|A green animal that jumps and says ribbit`);
 const XV=parseX(`MEO|Con vật kêu meo meo
 CHO|Con vật trung thành, kêu gâu gâu
 GA|Con vật gáy ò ó o
@@ -3180,7 +3276,27 @@ MAYBAY|Phương tiện bay trên trời
 XEDAP|Xe có hai bánh, đạp bằng chân
 TAUHOA|Phương tiện chạy trên đường ray
 KHUNGLONG|Loài vật khổng lồ đã tuyệt chủng
-SUTU|Vua rừng xanh, có bờm`);
+SUTU|Vua rừng xanh, có bờm
+HOASEN|Quốc hoa của Việt Nam
+DUAHAU|Quả vỏ xanh, ruột đỏ, ngọt mát mùa hè
+CAMAP|Loài cá dữ ở biển, có răng sắc
+NGUA|Con vật chạy nhanh, người ta cưỡi
+DONGHO|Em xem giờ trên nó
+BANGDEN|Cô giáo viết phấn lên nó
+CAPSACH|Em đeo sau lưng khi đến lớp
+GHE|Em ngồi lên nó
+TIVI|Em xem phim hoạt hình trên nó
+SONGHONG|Dòng sông chảy qua Hà Nội
+CANTHO|Thành phố lớn ở miền Tây
+NHATRANG|Thành phố biển nổi tiếng ở Khánh Hòa
+MUAHE|Mùa nóng nhất, em được nghỉ học
+CAUTHANG|Em đi lên tầng bằng nó
+NGOISAO|Lấp lánh trên trời đêm
+BUOM|Côn trùng có đôi cánh nhiều màu
+CHIMSE|Loài chim nhỏ hay đậu mái nhà
+BAPCAI|Rau lá cuộn tròn thành búp
+CARAT|Củ màu cam, thỏ rất thích
+BANHMI|Món ăn sáng, ổ dài, ruột xốp`);
 const xLevel=(w,lang)=>lang==='vi'?(w.length<=3?1:w.length<=5?2:3):(w.length<=4?1:w.length<=6?2:3);
 const Q_LANG={en:'Tiếng Anh',vi:'Tiếng Việt'},Q_LEVEL={1:'Dễ',2:'Vừa',3:'Khó'};
 let qprefs={game:'quiz',lang:'en',level:1,dau:false},qg=null;
@@ -3215,7 +3331,7 @@ function renderQuizLobby(){
   $('#q-credit').hidden=qprefs.game!=='lop';$('#q-dau-row').hidden=!(qprefs.game==='lop'&&qprefs.lang==='vi');
   $$('[data-qdau]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.qdau==='1')===qprefs.dau)));
   const nB=(qprefs.lang==='en'?QE:QV).filter(x=>x.l===qprefs.level).length,nX=(qprefs.lang==='en'?XE:XV).filter(x=>xLevel(x.w,qprefs.lang)===qprefs.level).length;
-  if(qprefs.game==='lop'){$('#q-bank').textContent='Mỗi lần có 10 câu: chữ cái bị xáo trộn trên bảng đen, em gõ đáp án trước khi hết giờ. Kho hơn 600 câu.';}
+  if(qprefs.game==='lop'){$('#q-bank').textContent='Mỗi lần có 10 câu: chữ cái bị xáo trộn trên bảng đen, em gõ đáp án trước khi hết giờ. Kho hơn 800 câu.';}
   else $('#q-bank').textContent=qprefs.game==='quiz'?'Mỗi lần chơi có 10 câu mới, lấy từ kho '+nB+' câu viết sẵn và nhiều câu tự tạo.':'Mỗi lần có một ô chữ mới ghép từ kho '+nX+' từ ở mức này.';
 }
 const qKey=()=>qprefs.game+':'+qprefs.lang+':'+qprefs.level;

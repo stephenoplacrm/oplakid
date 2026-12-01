@@ -107,7 +107,21 @@
     { l: 2, t: 'light', q: 'Bóng xuất hiện khi nào?', a: 'Khi vật chắn ánh sáng', w: ['Khi có thêm ánh sáng', 'Khi vật đứng yên', 'Khi trời mưa'], e: 'Phía sau vật cản sáng không có ánh sáng chiếu tới.' },
     { l: 2, t: 'light', q: 'Vật nào cho ánh sáng đi qua hết?', a: 'Tấm kính trong', w: ['Tấm gỗ', 'Quyển sách', 'Tấm bìa cứng'], e: 'Vật cho ánh sáng đi qua gọi là vật trong suốt.' },
     { l: 3, t: 'light', q: 'Vật càng gần đèn thì bóng trên tường thế nào?', a: 'Càng to', w: ['Càng nhỏ', 'Không đổi', 'Biến mất'], e: 'Vật gần đèn chắn nhiều tia sáng hơn.' },
-    { l: 3, t: 'light', q: 'Nguồn sáng tự nhiên lớn nhất của Trái Đất là gì?', a: 'Mặt Trời', w: ['Mặt Trăng', 'Sao Hỏa', 'Đèn đường'], e: 'Mặt Trăng chỉ phản chiếu ánh sáng Mặt Trời.' }
+    { l: 3, t: 'light', q: 'Nguồn sáng tự nhiên lớn nhất của Trái Đất là gì?', a: 'Mặt Trời', w: ['Mặt Trăng', 'Sao Hỏa', 'Đèn đường'], e: 'Mặt Trăng chỉ phản chiếu ánh sáng Mặt Trời.' },
+    { l: 1, t: 'water', q: 'Mưa rơi xuống từ đâu?', a: 'Từ đám mây', w: ['Từ cây', 'Từ đá', 'Từ gió'], e: 'Giọt nước trong mây nặng dần rồi rơi xuống thành mưa.' },
+    { l: 3, t: 'water', q: 'Nước mưa chảy ra sông, biển rồi sẽ làm gì?', a: 'Bay hơi và lên mây', w: ['Biến mất mãi mãi', 'Biến thành cát', 'Chảy ra khỏi Trái Đất'], e: 'Nước đi vòng tròn: bay hơi, thành mây, rồi lại rơi xuống.' },
+    { l: 1, t: 'friction', q: 'Cầu trượt càng trơn thì em trượt thế nào?', a: 'Nhanh hơn', w: ['Chậm hơn', 'Không trượt được', 'Dừng lại ngay'], e: 'Bề mặt trơn có ít ma sát nên ta trượt nhanh.' },
+    { l: 2, t: 'friction', q: 'Phanh xe đạp làm xe dừng lại nhờ lực nào?', a: 'Lực ma sát', w: ['Ánh sáng', 'Nhiệt độ', 'Âm thanh'], e: 'Má phanh cọ vào bánh xe, ma sát làm xe chậm lại.' },
+    { l: 1, t: 'plant', q: 'Hạt giống cần gì để nảy mầm?', a: 'Nước và hơi ấm', w: ['Dầu ăn', 'Cát khô và lạnh', 'Muối và đường'], e: 'Hạt gặp nước và hơi ấm sẽ nảy mầm.' },
+    { l: 2, t: 'plant', q: 'Hoa có màu sắc và mùi thơm để làm gì?', a: 'Thu hút ong và bướm', w: ['Dọa chim', 'Làm lạnh cây', 'Hút nước'], e: 'Ong bướm giúp hoa thụ phấn để tạo ra quả.' },
+    { l: 1, t: 'animal', q: 'Chim đẻ ra gì?', a: 'Trứng', w: ['Con non có lông', 'Hạt', 'Lá'], e: 'Chim mẹ đẻ trứng rồi ấp cho nở thành chim con.' },
+    { l: 2, t: 'animal', q: 'Con dơi thuộc nhóm nào?', a: 'Nhóm thú', w: ['Nhóm chim', 'Nhóm cá', 'Nhóm côn trùng'], e: 'Dơi nuôi con bằng sữa nên là thú biết bay.' },
+    { l: 1, t: 'chain', q: 'Con thỏ ăn gì?', a: 'Cỏ và rau', w: ['Cá', 'Thịt', 'Đá'], e: 'Thỏ là con vật ăn thực vật.' },
+    { l: 2, t: 'chain', q: 'Trong chuỗi lúa → chuột → rắn → đại bàng, ai ăn rắn?', a: 'Đại bàng', w: ['Chuột', 'Lúa', 'Không ai ăn'], e: 'Mũi tên chỉ về phía con vật ăn: rắn bị đại bàng ăn.' },
+    { l: 1, t: 'matter', q: 'Hòn đá ở thể nào?', a: 'Thể rắn', w: ['Thể lỏng', 'Thể khí', 'Không có thể nào'], e: 'Hòn đá có hình dạng cố định nên là chất rắn.' },
+    { l: 2, t: 'matter', q: 'Khi nước đá tan ra, nó chuyển sang thể nào?', a: 'Thể lỏng', w: ['Thể khí', 'Vẫn là thể rắn', 'Biến mất'], e: 'Nước đá nóng chảy thành nước.' },
+    { l: 1, t: 'light', q: 'Vật nào tự phát ra ánh sáng?', a: 'Mặt Trời', w: ['Mặt Trăng', 'Quyển sách', 'Cái bàn'], e: 'Mặt Trời là nguồn sáng, còn Mặt Trăng chỉ phản chiếu ánh sáng.' },
+    { l: 3, t: 'light', q: 'Cầu vồng thường xuất hiện khi nào?', a: 'Khi có nắng và hạt nước mưa', w: ['Khi có tuyết', 'Khi trời tối', 'Khi có gió bão'], e: 'Ánh nắng đi qua hạt nước thì tách thành bảy màu.' },
   ];
 
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
