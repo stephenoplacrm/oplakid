@@ -624,7 +624,7 @@ function needFull(){
 }
 function show(name){
   screen=name;
-  ['sci','bio','space','build','quiz','chess','home','play','game','results','parent','online','login','world','auth','cert'].forEach(s=>$('#s-'+s).hidden=s!==name);
+  ['math','sci','bio','space','build','quiz','chess','home','play','game','results','parent','online','login','world','auth','cert'].forEach(s=>$('#s-'+s).hidden=s!==name);
   $('#deck').hidden=!(name==='home'||name==='play'||name==='game');
   $('#home-bottom').hidden=name!=='home';
   ensureKB(needFull());
@@ -634,6 +634,7 @@ function show(name){
   if(name!=='space'&&spT0)spLeave();
   if(name!=='bio'&&bioT0)bioLeave();
   if(name!=='sci'&&sciT0)sciLeave();
+  if(name!=='math'&&mathT0)mathLeave();
   if(name!=='build'&&typeof bdFull==='function')bdFull(false);
   if(name==='world')renderWorldButtons();
   syncChatWrap();
@@ -662,7 +663,7 @@ function fmtClock(s){s=Math.ceil(s);return Math.floor(s/60)+':'+String(s%60).pad
 function todayMin(){const d=new Date().toDateString();return state.sessions.filter(s=>new Date(s.t).toDateString()===d).reduce((a,s)=>a+s.secs/60,0);}
 function modeName(s){
   if(s.unit==='build')return 'Xây nhà';
-  if(s.unit==='space'||s.unit==='bio'||s.unit==='sci')return s.step;
+  if(s.unit==='space'||s.unit==='bio'||s.unit==='sci'||s.unit==='math')return s.step;
   if(s.unit==='quiz')return s.step;
   if(s.unit==='chess')return 'Cờ vua: '+s.step;
   if(s.unit==='race'&&s.step==='online')return 'Đua với bạn';
@@ -2452,6 +2453,7 @@ function handleShortcut(e){
   if(screen==='space'&&e.key==='Escape'){if($('#s-space').classList.contains('spfull'))spFull(false);else $('#sp-back').click();return true;}
   if(screen==='bio'&&e.key==='Escape'){$('#bio-back').click();return true;}
   if(screen==='sci'&&e.key==='Escape'){$('#sci-back').click();return true;}
+  if(screen==='math'&&e.key==='Escape'){$('#math-back').click();return true;}
   return false;
 }
 
@@ -2556,6 +2558,7 @@ function renderWorldButtons(){
   $('#w-typing-rec').textContent='Đã xong '+done+'/'+FLAT.length+' bài';
   const sb=(state.qbest||{}).space,sn=spSeenCount();
   const sn2=sciSeenCount(),sb2=(state.qbest||{}).sci;
+  {const done=[1,2,3,4,5].filter(g=>(state.qbest||{})['math'+g]!=null).length;$('#w-math-rec').textContent=done?'Đã chơi '+done+'/5 cấp':'Cấp 1 đến Cấp 5, như lớp 1 đến lớp 5';}
   $('#w-sci-rec').textContent=sn2||sb2!=null?'Đã khám phá '+sn2+'/'+OplaScience.TOPICS.length+' chủ đề'+(sb2!=null?' · Đố vui '+sb2+'/10':''):'Nước, lực, cây cối, con vật';
   const bn=bioSeenCount(),bb=(state.qbest||{}).bio;
   $('#w-bio-rec').textContent=bn||bb!=null?'Đã khám phá '+bn+'/'+OplaBody.ORGANS.length+' bộ phận'+(bb!=null?' · Đố vui '+bb+'/10':''):'Cơ thể người';
@@ -4117,11 +4120,11 @@ $('#bd-home').addEventListener('click',()=>showBuild());
    p là tiền tố id trong index.html (sp, bio); o.build() trả về 10 câu {q,a,e,opts}; kỷ lục lưu ở state.qbest[o.key]. */
 let clsQ=null;
 function makeClassQuiz(o){
-  const E=n=>$('#'+o.p+'-'+n),api={};
+  const E=n=>$('#'+o.p+'-'+n),api={},K=()=>typeof o.key==='function'?o.key():o.key,ST=()=>typeof o.step==='function'?o.step():o.step;
   api.reset=()=>{clsQ=null;};
   api.lobby=()=>{
     api.reset();E('q-lobby').hidden=false;E('q-game').hidden=true;E('q-over').hidden=true;E('hud').textContent='';
-    const b=(state.qbest||{})[o.key];E('q-best').textContent=b!=null?'Kỷ lục của em: '+b+'/10 câu đúng.':o.none;
+    const b=(state.qbest||{})[K()];E('q-best').textContent=b!=null?'Kỷ lục của em: '+b+'/10 câu đúng.':o.none;
   };
   api.start=()=>guardStart(()=>{
     const g=clsQ={p:o.p,qs:o.build(),i:0,ok:0,locked:false,t0:performance.now(),streak:0};
@@ -4145,13 +4148,13 @@ function makeClassQuiz(o){
       if(!g.locked||clsQ!==g)return;g.i++;
       if(g.i<g.qs.length){render();return;}
       const stars=g.ok>=9?3:g.ok>=6?2:1;
-      state.qbest=Object.assign({},state.qbest);if(state.qbest[o.key]==null||g.ok>state.qbest[o.key])state.qbest[o.key]=g.ok;
-      record({unit:o.unit,step:o.step,acc:g.ok/g.qs.length,wpm:0,chars:0,errs:0,secs:Math.max(5,(performance.now()-g.t0)/1000)});
+      state.qbest=Object.assign({},state.qbest);if(state.qbest[K()]==null||g.ok>state.qbest[K()])state.qbest[K()]=g.ok;
+      record({unit:o.unit,step:ST(),acc:g.ok/g.qs.length,wpm:0,chars:0,errs:0,secs:Math.max(5,(performance.now()-g.t0)/1000)});
       if(stars>=2)cheer(stars);
       E('q-game').hidden=true;E('q-over').hidden=false;E('hud').textContent='';
       E('stars').innerHTML=[1,2,3].map(n=>'<span class="'+(n<=stars?'':'off')+'">⭐</span>').join('');
       E('over-title').textContent='Em trả lời đúng '+g.ok+'/'+g.qs.length+' câu!';
-      E('over-sub').textContent=g.ok===g.qs.length?'Tuyệt vời! Em đúng hết rồi.':'Em xem lại phần Khám phá hoặc chơi lại để được nhiều sao hơn nhé.';
+      E('over-sub').textContent=g.ok===g.qs.length?'Tuyệt vời! Em đúng hết rồi.':(o.overSub||'Em xem lại phần Khám phá hoặc chơi lại để được nhiều sao hơn nhé.');
       clsQ=null;
     };
     render();
@@ -4160,13 +4163,15 @@ function makeClassQuiz(o){
   return api;
 }
 document.addEventListener('keydown',e=>{
-  if(!clsQ||(screen!=='space'&&screen!=='bio'&&screen!=='sci')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(!clsQ||(screen!=='space'&&screen!=='bio'&&screen!=='sci'&&screen!=='math')||e.ctrlKey||e.metaKey||e.altKey)return;
   const n=+e.key,nx=$('#'+clsQ.p+'-next');
   if(n>=1&&n<=4&&!clsQ.locked){const b=$$('#'+clsQ.p+'-opts .dvopt')[n-1];if(b)b.click();}
   else if((e.key==='Enter'||e.key===' ')&&clsQ.locked&&document.activeElement!==nx){e.preventDefault();clsQ.next();}
 });
 const spQuiz=makeClassQuiz({p:'sp',key:'space',unit:'space',step:'Đố vui vũ trụ',none:'Em chưa chơi đố vui vũ trụ.',build:()=>OplaSpace.buildQuiz()});
 const sciQuiz=makeClassQuiz({p:'sci',key:'sci',unit:'sci',step:'Đố vui khoa học',none:'Em chưa chơi đố vui khoa học.',build:()=>OplaScience.buildQuiz()});
+let mathGrade=1;
+const mathQuiz=makeClassQuiz({p:'math',key:()=>'math'+mathGrade,unit:'math',step:()=>'Lớp Toán cấp '+mathGrade,none:'Em chưa chơi đố Toán ở cấp này.',overSub:'Em đọc lời giải sau mỗi câu rồi chơi lại để được nhiều sao hơn nhé.',build:()=>OplaMath.buildQuiz(mathGrade)});
 const bioQuiz=makeClassQuiz({p:'bio',key:'bio',unit:'bio',step:'Đố vui cơ thể người',none:'Em chưa chơi đố vui cơ thể.',build:()=>OplaBody.buildQuiz()});
 
 /* ================= Lớp Vũ trụ (dữ liệu, câu đố và hình 3D nằm trong public/space.js) ================= */
@@ -4411,6 +4416,26 @@ document.addEventListener('keydown',e=>{
 if(window.matchMedia&&matchMedia('(pointer:coarse)').matches){
   $('#ime-tip').hidden=false;$('#ime-tip').textContent='Trên điện thoại có thể chạm vào bàn phím trên màn hình để thử, nhưng muốn luyện ngón tay đúng thì cần máy tính có bàn phím thật.';
 }
+/* ================= Lớp Toán (kho câu hỏi và phép tính theo cấp nằm trong public/math.js) ================= */
+let mathT0=0,mathInit=false;
+function mathLeave(){
+  if(mathT0){const secs=(performance.now()-mathT0)/1000;mathT0=0;if(secs>=15)record({unit:'math',step:'Lớp Toán',acc:1,wpm:0,chars:0,errs:0,secs});}
+}
+function mathRender(){
+  const G=OplaMath.GRADES;
+  $('#math-grades').innerHTML=G.map(x=>'<button class="chip" type="button" data-mg="'+x.g+'" aria-pressed="'+(x.g===mathGrade)+'">'+esc(x.name)+((state.qbest||{})['math'+x.g]!=null?' ✓':'')+'</button>').join('');
+  $$('#math-grades [data-mg]').forEach(b=>b.addEventListener('click',()=>{mathGrade=+b.dataset.mg;mathQuiz.lobby();mathRender();}));
+  $('#math-topics').textContent='Cấp '+mathGrade+' học: '+G[mathGrade-1].topics+'. Mỗi lần có 10 câu từ dễ đến khó. Em đọc kỹ rồi chọn đáp án đúng nhé.';
+}
+function showMath(){
+  stopAll();show('math');
+  if(!mathInit){mathInit=true;mathQuiz.init();$('#math-to-grades').addEventListener('click',()=>{mathQuiz.lobby();mathRender();});}
+  mathT0=mathT0||performance.now();
+  mathQuiz.lobby();mathRender();
+}
+$('#w-go-math').addEventListener('click',showMath);
+$('#math-back').addEventListener('click',()=>{mathQuiz.reset();showHub();});
 syncToggles();renderWho();bootstrap();
+
 })();
 

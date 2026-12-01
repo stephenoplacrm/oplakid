@@ -151,6 +151,35 @@
       </div>
     </section>
 
+    <section id="s-math" hidden>
+      <div class="playbar">
+        <button class="pill" id="math-back" type="button">Về khu vui chơi <kbd>Esc</kbd></button>
+        <div class="hud" id="math-hud"></div>
+        <div class="toggles"><button class="tg tg-sound" type="button" aria-label="Âm thanh" aria-pressed="true">🔊</button></div>
+      </div>
+      <h1 class="oneline">➗ Lớp Toán</h1>
+      <div class="splist" id="math-grades" role="group" aria-label="Chọn cấp"></div>
+      <div id="math-quiz">
+        <div id="math-q-lobby" class="clobby">
+          <p class="note" id="math-topics"></p>
+          <button class="btn primary" id="math-q-play" type="button">▶ Chơi</button>
+          <p class="note" id="math-q-best"></p>
+        </div>
+        <div id="math-q-game" class="dvcard" hidden>
+          <h2 id="math-q" class="dvq"></h2>
+          <div id="math-opts" class="dvopts"></div>
+          <p id="math-fb" class="dvfb" aria-live="polite"></p>
+          <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="math-next" type="button" hidden>Câu tiếp theo</button></div>
+          <p class="note">Bấm vào đáp án hoặc nhấn phím 1, 2, 3, 4.</p>
+        </div>
+        <div id="math-q-over" class="cover" hidden>
+          <div class="stars" id="math-stars"></div>
+          <h2 id="math-over-title"></h2><p id="math-over-sub"></p>
+          <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="math-again" type="button">Chơi tiếp</button><button class="btn" id="math-to-grades" type="button">Chọn cấp khác</button></div>
+        </div>
+      </div>
+    </section>
+
     <section id="s-sci" hidden>
       <div class="playbar">
         <button class="pill" id="sci-back" type="button">Về khu vui chơi <kbd>Esc</kbd></button>
@@ -480,6 +509,7 @@
         <button class="classbtn" id="w-go-typing" type="button"><span class="cico" aria-hidden="true">⌨️</span><b>Lớp Gõ phím</b><span class="crec" id="w-typing-rec"></span></button>
         <button class="classbtn" id="w-go-quiz" type="button"><span class="cico" aria-hidden="true">🧩</span><b>Lớp Đố vui</b><span class="crec" id="w-quiz-rec">Đố vui và ô chữ</span></button>
         <button class="classbtn" id="w-go-space" type="button"><span class="cico" aria-hidden="true">🪐</span><b>Lớp Vũ trụ</b><span class="crec" id="w-space-rec">Hệ Mặt Trời và các hành tinh</span></button>
+        <button class="classbtn" id="w-go-math" type="button"><span class="cico" aria-hidden="true">➗</span><b>Lớp Toán</b><span class="crec" id="w-math-rec">Cấp 1 đến Cấp 5, như lớp 1 đến lớp 5</span></button>
         <button class="classbtn" id="w-go-bio" type="button"><span class="cico" aria-hidden="true">🫀</span><b>Lớp Sinh học</b><span class="crec" id="w-bio-rec">Cơ thể người</span></button>
         <button class="classbtn" id="w-go-sci" type="button"><span class="cico" aria-hidden="true">🔬</span><b>Lớp Khoa học</b><span class="crec" id="w-sci-rec">Nước, lực, cây cối, con vật</span></button>
         <button class="classbtn" id="w-go-build" type="button"><span class="cico" aria-hidden="true">🏗</span><b>Xây nhà</b><span class="crec">Xây nhà, xe, con vật bằng khối</span></button>
@@ -660,6 +690,7 @@
 <script src="/space.js" defer></script>
 <script src="/body.js" defer></script>
 <script src="/science.js" defer></script>
+<script src="/math.js" defer></script>
 <script src="/app.js" defer></script>
 </body>
 </html>
