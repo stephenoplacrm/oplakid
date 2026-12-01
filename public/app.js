@@ -2175,7 +2175,7 @@ function initWorld(T){
   roomSign('🧩 LỚP ĐỐ VUI',QUIZ_X,9,'quiz','#ee9124');
   roomSign('♞ LỚP CỜ VUA',CHESS_X,9,'chess','#36a653');
   hitBox(-17.5,17.4,'typing');hitBox(QUIZ_X,17.4,'quiz');hitBox(CHESS_X,17.4,'chess');
-  CLASSES2.forEach(c=>{roomSign(c.icon+' '+c.name,c.x,ROW2_W-1,c.act,c.col,6.6,ROW2_Z-5.2);hitBox(c.x,ROW2_W-.4,c.act,ROW2_Z,10.4);});
+  CLASSES2.forEach(c=>{roomSign(c.icon+' '+c.name,c.x,ROW2_W-1,c.act,c.col,12,ROW2_Z-5.2);[-1,1].forEach(sd=>box(.3,11.4,.3,0xdddddd,c.x+sd*(ROW2_W/2-1.2),5.7,ROW2_Z-5.3));hitBox(c.x,ROW2_W-.4,c.act,ROW2_Z,10.4);});
   const props={flag,flagBase};
 
   /* Góc phụ huynh: nhà chờ rộng có bàn nước; các bạn đang ở Góc phụ huynh trong ứng dụng sẽ đứng ở đây */
@@ -2362,15 +2362,14 @@ function worldClick(e){
 }
 /* đi tới dãy lớp sau (hoặc từ đó ra sân) thì vòng qua lối bên hông, không xuyên qua toà nhà chính */
 function routeWorld(k,tx,tz){
-  const kb=k.z<-23,tb=tz<-23;
-  if(tb===kb&&!(kb===false&&false))return [tx,tz];
-  const s=(k.x<0?-1:1)*31;
-  if(tb){                                  // từ sân vào dãy sau
-    if(k.z>-26){return Math.abs(k.x)<29&&k.z>-4?[s,k.z]:Math.abs(k.x)>=29?[s,-26]:[tx,tz];}
-    return [tx,tz];
+  const toBack=tz<-23,s=(k.x<0?-1:1)*31,corridor=Math.abs(k.x)>=29;
+  if(toBack){
+    if(k.z<-23)return [tx,tz];                               // đã ở dãy sau
+    if(corridor)return [s,-26];                              // đi dọc lối bên hông
+    return k.z>-4?[s,k.z]:[tx,tz];                           // từ sân đi ngang ra lối bên hông
   }
-  if(k.z<-4){                               // từ dãy sau ra sân
-    if(Math.abs(k.x)>=29)return [s,-4];
+  if(k.z<-4){                                                // từ dãy sau (hoặc đang trên lối bên hông) ra sân
+    if(corridor)return [s,-4];
     if(k.z<-23)return [s,k.z];
   }
   return [tx,tz];
@@ -2378,8 +2377,8 @@ function routeWorld(k,tx,tz){
 function worldLoop(){
   if(!W3||screen!=='world'){if(W3)W3.raf=0;return;}
   const now=performance.now(),t=(now-W3.t0)/1000,dt=Math.min(.05,(now-W3.last)/1000);W3.last=now;
-  const ang=W3.angle+(W3.touched?0:Math.sin(t*.15)*.3),R=38*W3.zoom*Math.max(1,2.1/W3.aspect),H=29*W3.zoom;
-  W3.cam.position.set(Math.sin(ang)*R,H,6+Math.cos(ang)*R);W3.cam.lookAt(0,.5,-3);
+  const ang=W3.angle+(W3.touched?0:Math.sin(t*.15)*.3),R=34*W3.zoom*Math.max(1,2.1/W3.aspect),H=27*W3.zoom;
+  W3.cam.position.set(Math.sin(ang)*R,H,6+Math.cos(ang)*R);W3.cam.lookAt(0,.5,-5);
   {const P=W3.props;if(P){const pa=P.flag.geometry.attributes.position;for(let j=0;j<pa.count;j++){const x=P.flagBase[j*3];pa.array[j*3+2]=Math.sin(x*1.3-t*3.2)*.2*(x/5.4);}pa.needsUpdate=true;}}
   W3.sprites.forEach((k,key)=>{
     let tx,tz,spd,seat=null,cs=null;
