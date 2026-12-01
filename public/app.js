@@ -780,6 +780,7 @@ function updateTarget(){
  * chữ hoàn chỉnh phải đúng cả dấu. Không sửa nội dung ô giữa chữ để khỏi làm rối bộ gõ; chỉ xoá lại khi bé bấm phím cách mà chữ sai. */
 const HINT_VN='Bật bộ gõ tiếng Việt của máy (Unikey, EVKey hoặc bàn phím tiếng Việt) rồi gõ chữ có dấu như trên màn hình. Gõ xong mỗi chữ thì bấm phím cách.';
 const foldVn=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
+const toneKey=w=>{let t='';const b=w.normalize('NFD').replace(/[\u0300\u0301\u0309\u0303\u0323]/g,m=>{t=m;return '';});return (b+t).normalize('NFC');};   // so chữ không phân biệt vị trí dấu thanh: hòa = hoà, thủy = thuỷ
 const commonLen=(a,b)=>{let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i;};
 function renderTargetVn(item){
   const t=$('#target');t.innerHTML='';t.classList.remove('ticker');t.classList.add('vn');t.classList.toggle('small',item.t.length>8&&item.t.length<=40);t.classList.toggle('long',item.t.length>40);
@@ -807,7 +808,7 @@ function vnInput(composing){
   const rest=V.slice(game.vnBase.length),sp=rest.indexOf(' '),cur=sp<0?rest:rest.slice(0,sp);
   const tw=T.slice(game.vnBase.length).split(' ')[0],last=game.vnBase.length+tw.length>=T.length;
   if(composing){game.pos=game.vnBase.length+Math.min(cur.length,tw.length);updateTargetVn();return;}   // đang gõ dở, chờ bộ gõ ghép xong
-  if(cur===tw&&(sp>=0||last)){                                                      // chữ đúng cả dấu
+  if(toneKey(cur)===toneKey(tw)&&(sp>=0||last)){                                                      // chữ đúng cả dấu
     game.vnBase+=tw+(last?'':' ');game.chars+=tw.length+(last?0:1);game.pos=game.vnBase.length;game.vnBad=false;
     inp.value=game.vnBase;inp.classList.remove('bad');beep(720,.05);updateTargetVn();updateWpm();
     if(last)itemDone();
