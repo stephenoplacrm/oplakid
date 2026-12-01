@@ -332,6 +332,58 @@
       </div>
     </section>
 
+    <section id="s-xq" hidden>
+      <div class="playbar">
+        <button class="pill" id="xq-back" type="button">Về khu vui chơi <kbd>Esc</kbd></button>
+        <span></span>
+        <div class="toggles"><button class="tg tg-sound" type="button" aria-label="Âm thanh" aria-pressed="true">🔊</button></div>
+      </div>
+      <div id="xq-lobby">
+        <h1 class="oneline">🐘 Cờ tướng</h1>
+        <p class="note" id="xq-rec"></p>
+        <div class="clobby">
+          <div class="crow"><span class="lbl">Máy chơi</span><button class="chip" type="button" data-xlevel="1">🐢 Dễ</button><button class="chip" type="button" data-xlevel="2">🐇 Vừa</button><button class="chip" type="button" data-xlevel="3">🐆 Khó</button></div>
+          <div class="crow"><span class="lbl">Em cầm quân</span><button class="chip" type="button" data-xcolor="r">🔴 Đỏ (đi trước)</button><button class="chip" type="button" data-xcolor="b">⚫ Đen</button><button class="chip" type="button" data-xcolor="x">🎲 Ngẫu nhiên</button></div>
+          <button class="btn primary" id="xq-play" type="button">▶ Chơi với máy</button>
+          <details class="xqhelp"><summary>Cách đi các quân</summary>
+            <ul>
+              <li><b>Tướng (帥, 將)</b>: đi 1 ô thẳng, chỉ ở trong cung. Hai tướng không được nhìn thẳng vào nhau.</li>
+              <li><b>Sĩ (仕, 士)</b>: đi 1 ô chéo, chỉ ở trong cung.</li>
+              <li><b>Tượng (相, 象)</b>: đi chéo 2 ô, không qua sông. Nếu có quân chặn ở giữa thì không đi được.</li>
+              <li><b>Mã (傌, 馬)</b>: đi 1 ô thẳng rồi 1 ô chéo, giống chữ L. Có quân đứng sát chân mã theo hướng đi thì mã bị cản.</li>
+              <li><b>Xe (俥, 車)</b>: đi thẳng bao xa cũng được, không nhảy qua quân khác.</li>
+              <li><b>Pháo (炮, 砲)</b>: đi thẳng như xe. Muốn ăn quân thì phải nhảy qua đúng 1 quân ở giữa.</li>
+              <li><b>Tốt (兵, 卒)</b>: tiến 1 ô. Qua sông rồi thì được đi ngang, không bao giờ lùi.</li>
+              <li>Ai bị chiếu bí, hoặc không còn nước đi hợp lệ, là thua. Quân đỏ đi trước.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+      <div id="xq-game" hidden>
+        <div class="cwrap">
+          <div class="cmain">
+            <div class="cplayer" id="xq-top"></div>
+            <div class="xqboard" id="xq-board"></div>
+            <div class="cplayer" id="xq-bot"></div>
+          </div>
+          <div class="cside">
+            <p class="cstatus" id="xq-status" aria-live="polite"></p>
+            <div class="cbtns">
+              <button class="chip" id="xq-flip" type="button">🔄 Lật bàn cờ</button>
+              <button class="chip" id="xq-hint" type="button">💡 Gợi ý</button>
+              <button class="chip" id="xq-undo" type="button">↩️ Đi lại</button>
+              <button class="chip" id="xq-resign" type="button">🏳️ Đầu hàng</button>
+            </div>
+            <ol class="cmoves" id="xq-moves" aria-label="Các nước đã đi"></ol>
+            <div class="cover" id="xq-over" hidden>
+              <h2 id="xq-over-title"></h2><p id="xq-over-sub"></p>
+              <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="xq-again" type="button">Chơi ván mới</button><button class="btn" id="xq-lobbybtn" type="button">Đổi cách chơi</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="s-home">
       <button class="btn primary cont" id="cont" type="button">Học tiếp <kbd>Enter</kbd></button>
       <div class="onstrip" id="onstrip" hidden>
@@ -514,6 +566,7 @@
         <button class="classbtn" id="w-go-sci" type="button"><span class="cico" aria-hidden="true">🔬</span><b>Lớp Khoa học</b><span class="crec" id="w-sci-rec">Nước, lực, cây cối, con vật</span></button>
         <button class="classbtn" id="w-go-build" type="button"><span class="cico" aria-hidden="true">🏗</span><b>Xây nhà</b><span class="crec">Xây nhà, xe, con vật bằng khối</span></button>
         <button class="classbtn" id="w-go-chess" type="button"><span class="cico" aria-hidden="true">♞</span><b>Lớp Cờ vua</b><span class="crec" id="w-chess-rec"></span></button>
+        <button class="classbtn" id="w-go-xq" type="button"><span class="cico" aria-hidden="true">🐘</span><b>Cờ tướng</b><span class="crec" id="w-xq-rec"></span></button>
       </div>
       <p class="note">Bấm vào lớp trong khu vui chơi hoặc bấm nút ở trên để vào chơi.</p>
       <div class="worldwrap"><div id="world3d"></div><div class="zoomctl"><button type="button" id="w-zin" aria-label="Phóng to">＋</button><button type="button" id="w-zout" aria-label="Thu nhỏ">－</button></div></div>
@@ -687,6 +740,7 @@
 </div>
 
 <script src="/chess.js" defer></script>
+<script src="/xiangqi.js" defer></script>
 <script src="/space.js" defer></script>
 <script src="/body.js" defer></script>
 <script src="/science.js" defer></script>
