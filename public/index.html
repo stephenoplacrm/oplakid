@@ -180,6 +180,32 @@
       </div>
     </section>
 
+    <section id="s-code" hidden>
+      <div class="playbar">
+        <button class="pill" id="code-back" type="button">Về khu vui chơi <kbd>Esc</kbd></button>
+        <div class="hud" id="code-hud"></div>
+        <div class="toggles"><button class="tg tg-sound" type="button" aria-label="Âm thanh" aria-pressed="true">🔊</button></div>
+      </div>
+      <h1 class="oneline">🤖 Lớp Lập trình</h1>
+      <div class="splist" id="code-levels" role="group" aria-label="Chọn bài"></div>
+      <p class="note" id="code-text"></p>
+      <div class="codewrap">
+        <div class="codeleft">
+          <div class="codegrid" id="code-grid" role="img"></div>
+          <p class="dvfb" id="code-msg" aria-live="polite"></p>
+          <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="code-next" type="button" hidden>Bài tiếp theo</button></div>
+        </div>
+        <div class="coderight">
+          <h3 class="sci-h3">Khối lệnh</h3>
+          <div class="codepal" id="code-palette"></div>
+          <h3 class="sci-h3">Chương trình của em <span class="note" id="code-count"></span></h3>
+          <div class="codeprog" id="code-prog"></div>
+          <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="code-run" type="button">▶ Chạy</button><button class="chip" id="code-reset" type="button">↺ Robot về chỗ cũ</button><button class="chip" id="code-clear" type="button">🗑 Xoá hết</button></div>
+          <p class="note">Em bấm vào khối để thêm vào chương trình, hoặc kéo thả khối. Muốn bỏ khối thì bấm dấu ✕ hoặc kéo khối về phía các khối lệnh. Bấm vào ô trống trong khối Lặp lại hoặc Nếu để thêm khối vào bên trong.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="s-sci" hidden>
       <div class="playbar">
         <button class="pill" id="sci-back" type="button">Về khu vui chơi <kbd>Esc</kbd></button>
@@ -567,6 +593,7 @@
         <button class="classbtn" id="w-go-build" type="button"><span class="cico" aria-hidden="true">🏗</span><b>Xây nhà</b><span class="crec">Xây nhà, xe, con vật bằng khối</span></button>
         <button class="classbtn" id="w-go-chess" type="button"><span class="cico" aria-hidden="true">♞</span><b>Lớp Cờ vua</b><span class="crec" id="w-chess-rec"></span></button>
         <button class="classbtn" id="w-go-xq" type="button"><span class="cico" aria-hidden="true">🐘</span><b>Cờ tướng</b><span class="crec" id="w-xq-rec"></span></button>
+        <button class="classbtn" id="w-go-code" type="button"><span class="cico" aria-hidden="true">🤖</span><b>Lớp Lập trình</b><span class="crec" id="w-code-rec"></span></button>
       </div>
       <p class="note">Bấm vào lớp trong khu vui chơi hoặc bấm nút ở trên để vào chơi.</p>
       <div class="worldwrap"><div id="world3d"></div><div class="zoomctl"><button type="button" id="w-zin" aria-label="Phóng to">＋</button><button type="button" id="w-zout" aria-label="Thu nhỏ">－</button></div></div>
@@ -744,6 +771,7 @@
 <script src="/space.js" defer></script>
 <script src="/body.js" defer></script>
 <script src="/science.js" defer></script>
+<script src="/code.js" defer></script>
 <script src="/math.js" defer></script>
 <script src="/app.js" defer></script>
 </body>
