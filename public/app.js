@@ -442,7 +442,7 @@ function doneBtn(stage,fn){const b=document.createElement('button');b.type='butt
 const GTAG={bubble:v=>v+' bóng',frog:v=>v+' giây',quiz:v=>v+'/10',mole:v=>v+' chú chuột',rocket:v=>v+' từ',scramble:v=>v+'/8',dragon:v=>'còn '+v+' bạn'};
 
 /* ================= Storage ================= */
-const DEFAULTS={build:null,space:{seen:{}},bio:{seen:{}},sci:{seen:{}},qbest:{},chess:{w:0,l:0,d:0,elo:500,n:0},xq:{w:0,l:0,d:0},avatar:'🐯',nick:'',sound:true,music:true,speak:true,chat:true,look:null,limit:45,certs:{},exams:{},tipHands:false,kbFull:false,unlockAll:false,updatedAt:0,sessions:[],miss:{},ghosts:{},best:{},bestWpm:{},gbest:{},gdur:{}};
+const DEFAULTS={build:null,space:{seen:{}},bio:{seen:{}},sci:{seen:{}},qbest:{},chess:{w:0,l:0,d:0,elo:500,n:0},xq:{w:0,l:0,d:0},avatar:'🐯',nick:'',sound:true,music:true,speak:true,chat:true,look:null,limit:60,extra:{d:'',m:0},certs:{},exams:{},tipHands:false,kbFull:false,unlockAll:false,updatedAt:0,sessions:[],miss:{},ghosts:{},best:{},bestWpm:{},gbest:{},gdur:{}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function readJSON(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
@@ -453,8 +453,9 @@ const K=n=>'bgp:'+uid+':'+n;
 let profiles={list:[],cur:null,updatedAt:0},curPid=null;
 let state=clone(DEFAULTS);
 function loadProfilesLocal(){const p=readJSON(K('profiles'));profiles=p&&Array.isArray(p.list)?p:{list:[],cur:null,updatedAt:0};}
-const LIMITS=[15,30,45,60,90];   // giới hạn phút mỗi ngày; mặc định 45
-const normLimit=v=>LIMITS.includes(v)?v:typeof v==='number'&&isFinite(v)?LIMITS.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a,LIMITS[2]):LIMITS[2];
+const LIMITS=[15,30,45,60,90];   // giới hạn phút mỗi ngày; mặc định 60
+const MORE_MIN=15;   // mỗi lần ba mẹ cho thêm
+const normLimit=v=>LIMITS.includes(v)?v:typeof v==='number'&&isFinite(v)?LIMITS.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a,LIMITS[3]):LIMITS[3];
 const withDefaults=c=>{const s=Object.assign(clone(DEFAULTS),c||{});s.limit=normLimit(s.limit);return s;};   // giá trị cũ (10, 20 phút) chuyển về mức gần nhất
 function loadState(pid){return withDefaults(readJSON(K('p:'+pid)));}
 function saveProfiles(){if(!uid)return;profiles.updatedAt=Date.now();writeJSON(K('profiles'),profiles);cloudSaveProfiles();}
@@ -674,9 +675,10 @@ function modeName(s){
   const f=findStep(s.unit,s.step);return f&&f.st?f.U.title+': '+f.st.name:'';
 }
 function record(s){s.t=Date.now();state.sessions.push(s);if(state.sessions.length>600)state.sessions.shift();save();}
+const extraToday=()=>state.extra&&state.extra.d===new Date().toDateString()?state.extra.m:0;   // số phút ba mẹ đã cho thêm hôm nay
 function guardStart(fn){
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
-  if(!bypass&&todayMin()>=state.limit){pending=fn;$('#rest-min').textContent=Math.round(todayMin());$('#rest').hidden=false;return;}
+  if(todayMin()>=state.limit+extraToday()){pending=fn;$('#rest-min').textContent=Math.round(todayMin());$('#rest').hidden=false;return;}
   fn();
 }
 function stopAll(){
@@ -1601,7 +1603,7 @@ $('#fb-reload').addEventListener('click',loadFeedback);
 function renderParent(){
   if(me&&me.admin)loadFeedback();
   const tm=todayMin();$('#p-today').textContent=Math.round(tm)+' phút';
-  $('#p-limit-note').textContent='Giới hạn đang đặt: '+state.limit+' phút mỗi ngày.';
+  $('#p-limit-note').textContent='Giới hạn đang đặt: '+state.limit+' phút mỗi ngày'+(extraToday()?', hôm nay đã cho thêm '+extraToday()+' phút':'')+'.';
   const wk=Date.now()-7*864e5,ws=state.sessions.filter(s=>s.t>=wk);
   $('#p-week').textContent=ws.length+' buổi';
   $('#p-week-note').textContent='Tổng '+Math.round(ws.reduce((a,s)=>a+s.secs/60,0))+' phút luyện tập.';
@@ -4494,7 +4496,7 @@ $$('.tg-music').forEach(b=>b.addEventListener('click',e=>{e.currentTarget.blur()
 $$('.tg-speak').forEach(b=>b.addEventListener('click',()=>{state.speak=!state.speak;save();syncToggles();}));
 $('#kbt').addEventListener('click',e=>{e.currentTarget.blur();state.kbFull=!state.kbFull;save();syncToggles();if($('#deck').hidden===false)ensureKB(needFull());else kbFullNow=null;});
 $('#rest-ok').addEventListener('click',()=>{$('#rest').hidden=true;pending=null;show('home');});
-$('#rest-more').addEventListener('click',()=>{$('#rest').hidden=true;bypass=true;const f=pending;pending=null;if(f)f();});
+$('#rest-more').addEventListener('click',()=>{$('#rest').hidden=true;state.extra={d:new Date().toDateString(),m:extraToday()+MORE_MIN};save();const f=pending;pending=null;if(f)f();});
 
 let vShift=false;
 function setVShift(v){vShift=v;['ShiftL','ShiftR'].forEach(k=>{if(KEYS[k])KEYS[k].classList.toggle('held',v);});}
