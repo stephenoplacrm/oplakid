@@ -36,6 +36,20 @@ CON HẢI CẨU|Sống ở vùng lạnh, bơi giỏi, hay vỗ tay.|3
 SƯ TỬ|Vua của rừng xanh, con đực có bờm.|2
 CON RẮN|Không có chân, bò trườn trên mặt đất.|1
 BƯỚM|Có đôi cánh nhiều màu, bay từ hoa này sang hoa kia.|2
+CON MÈO|Kêu meo meo, thích bắt chuột.|1|MÈO
+CON CHÓ|Trung thành, kêu gâu gâu, giữ nhà.|1|CHÓ
+CON CÁ|Sống dưới nước, thở bằng mang.|1|CÁ
+CON CHUỘT|Nhỏ xíu, hay gặm đồ, sợ mèo.|1|CHUỘT
+CON TRÂU|Giúp bác nông dân cày ruộng.|1|TRÂU
+CON GẤU|Thân to, lông dày, rất thích ăn mật ong.|2|GẤU
+CON HỔ|Lông vằn vện, được gọi là chúa sơn lâm.|2|HỔ, CON CỌP
+CON DÊ|Có chòm râu dưới cằm, kêu be be.|2|DÊ
+CON TÔM|Nhỏ, sống dưới nước, thân cong có râu.|2|TÔM
+CÁ MẬP|Sống ở biển, có hàm răng sắc nhọn.|2
+CON ỐC|Mang vỏ xoắn trên lưng, bò rất chậm.|2|ỐC
+CÁ SẤU|Da sần sùi, miệng rộng, nằm dưới sông.|3
+CON NHỆN|Giăng tơ thành mạng ở góc nhà.|3|NHỆN
+HƯƠU CAO CỔ|Cổ dài nhất trong các loài vật, ăn lá trên cao.|3|CON HƯƠU CAO CỔ
 # Cây cối, hoa quả
 > Đây là một loại cây hoặc quả.
 QUẢ CHUỐI|Quả dài, vỏ vàng, khỉ rất thích.|1
@@ -71,6 +85,16 @@ QUẢ ỔI|Quả xanh, giòn, ruột trắng hoặc hồng, hạt nhỏ.|2
 QUẢ NHO|Mọc thành chùm, ăn ngọt, ép làm nước uống.|1
 CỦ GỪNG|Củ có vị cay ấm, dùng làm gia vị.|2
 QUẢ BƯỞI|Quả to tròn, vỏ dày, ăn từng múi.|1
+DƯA CHUỘT|Quả dài màu xanh, ăn sống giòn mát.|2|DƯA LEO
+QUẢ CHANH|Rất chua, vắt lấy nước uống mát.|2|CHANH
+QUẢ LÊ|Hình giọt nước, ăn ngọt và nhiều nước.|2|LÊ
+QUẢ MÍT|Vỏ có gai, múi vàng thơm lừng.|2|MÍT
+QUẢ VẢI|Vỏ đỏ sần, ruột trắng ngọt, chín vào mùa hè.|2|VẢI
+QUẢ DỨA|Có nhiều mắt trên vỏ, ruột vàng chua ngọt.|2|DỨA, QUẢ THƠM
+RAU CẢI|Lá xanh, hay nấu canh hoặc muối dưa.|2
+KHOAI LANG|Củ nướng thơm, ruột vàng hoặc tím.|2
+HOA LAN|Hoa đẹp, thường được trồng trong chậu treo.|3
+CÂY ĐA|Cây rất lớn, sống lâu năm, hay có ở đình làng.|3
 # Món ăn Việt
 > Đây là một món ăn.
 PHỞ|Món nước nổi tiếng, bánh trắng mỏng, nước dùng thơm.|1
@@ -93,6 +117,16 @@ BÁNH DẺO|Bánh trung thu vỏ trắng mềm, dai.|2
 BÚN BÒ HUẾ|Bún cay thơm, món ăn nổi tiếng của cố đô.|3
 HỦ TIẾU|Món nước có sợi dai, phổ biến ở miền Nam.|2
 CHÈ|Món ngọt nấu từ đậu, đường, nước cốt dừa.|1
+KEM|Món ăn lạnh, ngọt, tan ngay trong miệng.|1
+CƠM|Ăn mỗi ngày, nấu từ gạo.|1
+CHÁO|Gạo nấu nhừ thành món sệt, ăn khi ốm.|1
+CHẢ GIÒ|Cuốn tròn, chiên vàng ruộm, chấm nước mắm.|2|NEM RÁN
+CƠM CHIÊN|Hạt gạo chín xào vàng với trứng.|2
+BÚN RIÊU|Nước dùng chua, có cua và cà chua.|3
+BÁNH CUỐN|Bột gạo hấp mỏng, cuộn nhân thịt.|3
+DƯA HÀNH|Món muối chua ăn kèm bánh chưng ngày Tết.|3
+BÁNH BAO|Bánh hấp trắng mềm, bên trong có nhân thịt.|3
+SINH TỐ|Nước uống xay từ trái cây với đá và đường.|3
 # Đồ vật trong nhà
 > Đây là một đồ vật.
 TIVI|Có màn hình lớn, xem phim hoạt hình.|1
@@ -121,6 +155,18 @@ DÉP LÀO|Đi vào chân, có quai kẹp ở giữa hai ngón.|2
 MŨ BẢO HIỂM|Đội trên đầu khi ngồi xe máy cho an toàn.|3
 CỬA SỔ|Mở ra để nhìn ra ngoài và đón gió.|1
 BÀN PHÍM|Có nhiều phím chữ, em dùng để gõ.|2
+CÁI BÀN|Em ngồi học hay đặt đồ lên nó.|1|BÀN
+CÁI GHẾ|Em ngồi lên nó.|1|GHẾ
+CÁI LƯỢC|Dùng để chải tóc.|1|LƯỢC
+CÁI NÓN|Che nắng, đội lên đầu.|1|NÓN, CÁI MŨ
+CÁI LY|Em rót nước vào để uống.|1|LY, CÁI CỐC, CỐC
+CÁI ĐĨA|Dùng để đựng thức ăn, tròn và dẹt.|1|ĐĨA
+CÁI TỦ LẠNH|Giữ thức ăn mát và tươi lâu.|2|TỦ LẠNH
+CÁI GIỎ|Có quai xách, hay đựng rau quả.|2|GIỎ
+CÁI CHẢO|Dùng để rán trứng, xào rau.|2|CHẢO
+CÁI THANG|Bắc lên để trèo cao.|2|THANG
+MÁY GIẶT|Làm sạch quần áo bẩn.|3|CÁI MÁY GIẶT
+LÒ VI SÓNG|Hâm nóng thức ăn rất nhanh.|3
 # Phương tiện, giao thông
 > Đây là một phương tiện hoặc từ về giao thông.
 XE MÁY|Có hai bánh, chạy bằng xăng, kêu bành bành.|1
@@ -143,6 +189,13 @@ SÂN BAY|Nơi máy bay cất cánh và hạ cánh.|2
 BÁNH XE|Hình tròn, lăn trên đường.|1
 DÂY AN TOÀN|Cài vào khi ngồi trên ô tô để giữ an toàn.|3
 CÁP TREO|Đi lên núi bằng cabin treo trên dây.|2
+ĐÈN VÀNG|Báo hiệu sắp đổi đèn, em phải chậm lại.|2
+BIỂN BÁO|Tấm biển bên đường cho biết luật đi đường.|2
+XE KHÁCH|Chở nhiều người đi đường dài.|2
+THUYỀN BUỒM|Có cánh vải lớn, chạy nhờ sức gió.|3
+XE ỦI|Máy lớn dùng để san phẳng đất.|3
+CẦU VƯỢT|Đi bộ trên cao để sang đường an toàn.|3
+BẾN XE|Nơi các xe khách đỗ để đón trả khách.|3
 # Thiên nhiên, thời tiết
 > Đây là một hiện tượng hoặc cảnh vật thiên nhiên.
 MẶT TRĂNG|Sáng trên bầu trời ban đêm, có chị Hằng và chú Cuội.|1
@@ -167,6 +220,18 @@ SAO HỎA|Hành tinh màu đỏ, gần Trái Đất.|2
 NGÂN HÀ|Dải sáng đầy sao trải dài trên bầu trời đêm.|3
 NHẬT THỰC|Mặt Trăng che khuất Mặt Trời.|3
 CÁNH ĐỒNG|Nơi bác nông dân trồng lúa, rộng và xanh.|2
+MẶT TRỜI|Cho ánh sáng và hơi ấm mỗi ngày.|1
+ĐẢO|Mảnh đất nhỏ giữa biển.|2
+HỒ NƯỚC|Vùng nước rộng, có đất bao quanh.|2
+MÙA XUÂN|Cây cối đâm chồi, hoa nở, Tết đến.|2
+BÃO|Gió thổi rất mạnh, có mưa to, làm đổ cây.|2
+HOÀNG HÔN|Lúc chiều muộn, trời đỏ rực khi mặt trời lặn.|3
+SƯƠNG MÙ|Làm cảnh vật mờ mờ vào buổi sáng sớm.|3
+LŨ LỤT|Nước sông dâng cao tràn vào làng.|3
+HANG ĐỘNG|Nơi sâu trong núi đá, rất tối.|3
+SA MẠC|Có rất nhiều cát và nóng, ít mưa.|3
+BÌNH MINH|Lúc mặt trời vừa ló dạng buổi sáng.|3
+NÚI LỬA|Phun ra đá nóng chảy và tro bụi.|3
 # Cơ thể
 > Đây là một bộ phận hoặc việc liên quan đến cơ thể.
 MẮT|Em dùng để nhìn mọi vật xung quanh.|1
@@ -187,6 +252,16 @@ NỤ CƯỜI|Khi vui, miệng em cong lên như thế này.|1
 ĐÁNH RĂNG|Việc làm mỗi sáng và tối để răng sạch.|1
 RỬA TAY|Làm trước khi ăn cho sạch vi khuẩn.|1
 HẮT HƠI|Khi bị bụi vào mũi, em làm thế này: hắt xì.|2
+TAI|Dùng để nghe.|1
+TAY|Em dùng để cầm bút và vẫy chào.|1
+RĂNG|Dùng để cắn và nhai thức ăn.|1
+TIM|Đập thình thịch trong lồng ngực, bơm máu.|2
+MÁU|Chất lỏng đỏ tươi chảy ra khi em bị trầy xước.|2
+MÔI|Hai cánh nhỏ màu hồng quanh miệng.|2
+LƯNG|Phần phía sau cơ thể, em đeo cặp lên đó.|2
+NGÓN CHÂN|Mỗi bàn chân có năm cái.|2
+DẠ DÀY|Chứa và nhào trộn thức ăn sau khi nuốt.|3
+KHUỶU TAY|Chỗ gập ở giữa cánh tay.|3
 # Nghề nghiệp
 > Đây là một nghề nghiệp.
 NÔNG DÂN|Làm ra hạt gạo ngoài cánh đồng.|1
@@ -208,6 +283,15 @@ BÁC SĨ|Khám bệnh cho mọi người, mặc áo trắng.|1
 PHI CÔNG|Lái máy bay trên bầu trời.|2
 LÍNH CỨU HỎA|Dập lửa và cứu người khi có cháy.|3
 HỌA SĨ|Vẽ nên những bức tranh đẹp.|2
+GIÁO VIÊN|Dạy chữ và dạy làm người cho học sinh.|2|THẦY GIÁO
+THỢ CẮT TÓC|Làm cho mái tóc gọn gàng, đẹp hơn.|2
+BẢO VỆ|Trông cổng trường, giữ an toàn cho mọi người.|2|BÁC BẢO VỆ
+KỸ SƯ|Thiết kế và xây dựng cầu đường, máy móc.|3
+PHÓNG VIÊN|Đi lấy tin rồi đưa tin trên báo, đài.|3
+DƯỢC SĨ|Bán thuốc và hướng dẫn cách uống thuốc.|3
+THỦY THỦ|Làm việc trên tàu đi biển.|3
+THỦ THƯ|Trông coi và cho em mượn sách ở thư viện.|3
+PHI HÀNH GIA|Bay lên vũ trụ trong tên lửa.|3
 # Trường lớp
 > Đây là một thứ hoặc việc ở trường học.
 PHẤN|Cô giáo dùng để viết lên bảng đen.|1
@@ -230,6 +314,16 @@ BÚT CHÌ|Viết được và tẩy được bằng cục tẩy.|1
 CỤC TẨY|Dùng để xoá nét bút chì viết sai.|1
 BÀN GHẾ|Nơi em ngồi học trong lớp.|1
 THỜI KHÓA BIỂU|Bảng cho biết hôm nay học môn gì.|3
+VỞ|Quyển giấy em viết bài vào.|1
+BÚT BI|Cây bút ngòi tròn, mực đặc, viết trơn.|2
+BẢNG CON|Em viết chữ lên bảng nhỏ bằng phấn.|2
+ĐỒNG PHỤC|Quần áo giống nhau mà cả lớp mặc đi học.|2
+SÁP MÀU|Em dùng để tô tranh nhiều màu sắc.|2
+BÀI HÁT|Cả lớp cùng ca vang trong giờ âm nhạc.|2
+HỌC BÀI|Em đọc và nhớ những điều cô dạy.|2
+KIỂM TRA|Làm bài để cô biết em đã học tốt chưa.|3
+SÁCH GIÁO KHOA|Quyển sách chính em học ở lớp.|3
+CÔ CHỦ NHIỆM|Cô giáo phụ trách riêng cả lớp em.|3
 # Thể thao, trò chơi
 > Đây là một môn thể thao hoặc trò chơi.
 BÓNG ĐÁ|Hai đội chạy đá một quả bóng vào khung thành.|1
@@ -249,6 +343,15 @@ BẬP BÊNH|Hai bạn ngồi hai đầu, một bạn lên thì bạn kia xuống
 CẦU TRƯỢT|Leo lên cao rồi trượt xuống ở sân chơi.|2
 KÉO CO|Hai đội cùng nắm sợi dây và kéo về phía mình.|2
 RỒNG RẮN LÊN MÂY|Trò chơi dân gian cả hàng người nối nhau, thầy thuốc đuổi bắt đuôi.|3
+CHẠY BỘ|Cố gắng chạy đều bằng đôi chân.|1
+ĐẠP XE|Ngồi trên yên, hai chân quay bàn đạp.|2
+CẦU LÔNG|Đánh quả cầu có lông qua lưới bằng vợt.|2
+CỜ TƯỚNG|Hai bên đấu trí với xe, pháo, mã trên bàn có sông.|2
+NÉM BÓNG|Quăng quả tròn bằng tay về phía bạn.|2
+BÓNG CHUYỀN|Hai đội đập bóng qua lưới cao bằng tay.|3
+LEO NÚI|Trèo lên đỉnh cao bằng tay và chân.|3
+NHẢY XA|Chạy đà rồi bật mạnh sang cát.|3
+BƠI ẾCH|Kiểu bơi đạp chân giống con vật nhảy trên lá sen.|3
 # Màu sắc, hình học
 > Đây là một màu sắc, hình hoặc con số.
 MÀU ĐỎ|Màu của lá cờ Tổ quốc và quả cà chua chín.|1
@@ -263,6 +366,17 @@ HÌNH CHỮ NHẬT|Có bốn góc vuông, hai cạnh dài hai cạnh ngắn.|3
 HÌNH THOI|Bốn cạnh bằng nhau nhưng hai góc nhọn hai góc tù.|2
 PHÉP CỘNG|Gộp hai số lại để được tổng.|2
 PHÉP TRỪ|Bớt đi một số để tìm hiệu.|2
+MÀU CAM|Giống màu quả chín trên cành và củ cà rốt.|1
+MÀU ĐEN|Màu của than và bầu trời ban đêm.|1
+MÀU TRẮNG|Màu của bông và của tuyết.|1
+MÀU NÂU|Màu của đất và vỏ cây.|1
+MÀU XÁM|Màu của mây khi trời sắp mưa.|2
+HÌNH SAO|Có năm cánh nhọn như trên lá cờ Việt Nam.|2|NGÔI SAO
+HÌNH TRÁI TIM|Biểu tượng của tình yêu, hai nửa cong ở trên.|3
+PHÉP NHÂN|Dấu của nó là chữ x, ví dụ 2 x 3 = 6.|3
+PHÉP CHIA|Chia đều thành các phần bằng nhau, dấu là hai chấm.|3
+SỐ CHẴN|Số có chữ số cuối là 0, 2, 4, 6 hoặc 8.|3
+SỐ LẺ|Số có chữ số cuối là 1, 3, 5, 7 hoặc 9.|3
 # Lễ Tết, phong tục
 > Đây là một ngày lễ hoặc phong tục.
 LÌ XÌ|Phong bao đỏ có tiền, người lớn tặng em dịp Tết.|1
@@ -277,6 +391,14 @@ BÁNH KẸO|Ngày Tết, nhà nào cũng bày để đón khách.|1
 VỀ QUÊ|Ngày Tết cả nhà thường cùng làm điều này để thăm ông bà.|1
 GIAO THỪA|Khoảnh khắc chuyển từ năm cũ sang năm mới.|2
 TẾT TRUNG THU|Đêm trăng rằm tháng Tám, em rước đèn và phá cỗ.|3
+MÚA LÂN|Chú sư tử nhảy theo tiếng trống rộn ràng.|2
+LỒNG ĐÈN|Bé xách đi chơi đêm rằm tháng tám.|2
+NGÀY THIẾU NHI|Ngày 1 tháng 6, dành riêng cho các bạn nhỏ.|2
+CÂY NÊU|Cây tre cao dựng ở sân nhà dịp Tết cổ truyền.|3
+CÂU ĐỐI|Hai câu thơ viết trên giấy đỏ, treo hai bên cửa ngày Tết.|3
+HỘI LÀNG|Cả làng cùng vui chơi, thi tài vào mùa xuân.|3
+TẾT NGUYÊN ĐÁN|Tết lớn nhất năm của người Việt.|3
+NGÀY NHÀ GIÁO|Ngày 20 tháng 11, em tặng hoa cho thầy cô.|3
 # Lịch sử Việt Nam
 > Đây là một nhân vật hoặc sự kiện trong lịch sử Việt Nam.
 VUA HÙNG|Các vị vua nào dựng nước Văn Lang, có ngày giỗ tổ mùng mười tháng ba âm lịch?|1|HÙNG VƯƠNG
@@ -373,6 +495,16 @@ CỬU ĐỈNH|Chín cái vạc đồng lớn đặt trước Thế Miếu trong 
 TRẠNG NGUYÊN|Người đỗ đầu kỳ thi Đình thời phong kiến được gọi là gì?|2
 CHỮ NÔM|Người Việt xưa tạo ra chữ gì dựa trên chữ Hán để ghi tiếng Việt?|2
 CHỮ QUỐC NGỮ|Chữ viết bằng chữ cái La-tinh mà chúng ta dùng hằng ngày gọi là gì?|2|QUỐC NGỮ
+HỒ CHÍ MINH|Vị Cha già dân tộc, đọc Tuyên ngôn Độc lập ngày 2 tháng 9 năm 1945.|2|BÁC HỒ, NGUYỄN ÁI QUỐC
+TUYÊN NGÔN ĐỘC LẬP|Bản văn Bác Hồ đọc ở Quảng trường Ba Đình năm 1945.|3
+THÁNH GIÓNG|Cậu bé lớn nhanh như thổi, nhổ tre đánh giặc Ân.|2|PHÙ ĐỔNG THIÊN VƯƠNG
+SƠN TINH|Thần núi Tản Viên, thắng trong cuộc thi cưới công chúa.|2
+THỦY TINH|Thần nước, hằng năm dâng nước đánh thần núi.|2
+THẠCH SANH|Chàng trai có cây đàn thần và niêu cơm thần.|2
+MAI AN TIÊM|Người trồng ra giống dưa hấu ở đảo hoang.|3
+LANG LIÊU|Chàng hoàng tử gói bánh chưng dâng vua cha.|3
+ĐIỆN BIÊN PHỦ|Chiến thắng lịch sử năm 1954, kết thúc cuộc kháng chiến chống Pháp.|3
+VÕ NGUYÊN GIÁP|Vị đại tướng chỉ huy chiến dịch Điện Biên Phủ.|3
 # Tiếng Anh
 > Đây là một từ tiếng Anh.
 CAT|Con mèo tiếng Anh là gì?|1|KITTY, KITTEN
@@ -551,6 +683,45 @@ MORNING|Buổi sáng tiếng Anh là gì?|2
 NIGHT|Ban đêm tiếng Anh là gì?|2
 TODAY|Hôm nay tiếng Anh là gì?|3
 BIRTHDAY|Sinh nhật tiếng Anh là gì?|2
+SPOON|Cái thìa tiếng Anh là gì?|2
+CUP|Cái cốc tiếng Anh là gì?|1
+PLATE|Cái đĩa tiếng Anh là gì?|2
+SHOE|Chiếc giày tiếng Anh là gì?|1
+HAT|Cái mũ tiếng Anh là gì?|1
+SHIRT|Cái áo sơ mi tiếng Anh là gì?|2
+BAG|Cái túi tiếng Anh là gì?|1
+KEY|Chìa khóa tiếng Anh là gì?|1
+BOX|Cái hộp tiếng Anh là gì?|1
+UMBRELLA|Cái ô tiếng Anh là gì?|3
+GARDEN|Khu vườn tiếng Anh là gì?|3
+KITCHEN|Nhà bếp tiếng Anh là gì?|3
+BEDROOM|Phòng ngủ tiếng Anh là gì?|3
+DOCTOR|Bác sĩ tiếng Anh là gì?|2
+NURSE|Y tá tiếng Anh là gì?|2
+FARMER|Nông dân tiếng Anh là gì?|2
+SINGER|Ca sĩ tiếng Anh là gì?|2
+WINTER|Mùa đông tiếng Anh là gì?|2
+SUMMER|Mùa hè tiếng Anh là gì?|2
+SPRING|Mùa xuân tiếng Anh là gì?|2
+AUTUMN|Mùa thu tiếng Anh là gì?|2
+TUESDAY|Thứ Ba tiếng Anh là gì?|3
+FRIDAY|Thứ Sáu tiếng Anh là gì?|2
+EVENING|Buổi tối tiếng Anh là gì?|3
+YESTERDAY|Hôm qua tiếng Anh là gì?|3
+TOMORROW|Ngày mai tiếng Anh là gì?|3
+SMART|Thông minh tiếng Anh là gì?|2
+TIRED|Mệt tiếng Anh là gì?|2
+HUNGRY|Đói tiếng Anh là gì?|2
+THIRSTY|Khát nước tiếng Anh là gì?|3
+ANGRY|Tức giận tiếng Anh là gì?|2
+SLOW|Chậm tiếng Anh là gì?|1
+FAST|Nhanh tiếng Anh là gì?|1
+OPEN|Mở ra tiếng Anh là gì?|1
+LISTEN|Lắng nghe tiếng Anh là gì?|3
+WASH|Rửa tiếng Anh là gì?|1
+CLIMB|Trèo tiếng Anh là gì?|2
+DRAW|Vẽ tranh tiếng Anh là gì?|1
+KICK|Đá bóng, động từ đá tiếng Anh là gì?|1
 # Tiếng kêu
 > Đây là con vật có tiếng kêu như vậy.
 CON GÀ TRỐNG|Ò ó o, sáng nào cũng gáy.|1|GÀ TRỐNG, CON GÀ, GÀ
@@ -584,6 +755,15 @@ SẤM|Ầm ầm vang trên trời lúc sắp mưa to.|2|TIẾNG SẤM, SẤM SÉ
 MƯA|Lộp độp trên mái tôn.|1|CƠN MƯA, TIẾNG MƯA
 GIÓ|Vi vu thổi qua rặng tre.|2|CƠN GIÓ, TIẾNG GIÓ
 SÓNG BIỂN|Rì rào vỗ vào bờ cát.|2|SÓNG, TIẾNG SÓNG
+CON CỪU|Bè bè bè, bộ lông xù dày cho ta len ấm.|2|CỪU
+CON QUẠ|Quạ quạ quạ, lông đen như mực.|2|QUẠ
+CON BỒ CÂU|Gù gù gù, hay đậu trên mái nhà.|2|BỒ CÂU, CON CHIM BỒ CÂU
+CON GÀ MÁI|Cục tác cục tác, vừa đẻ xong quả trứng.|2|GÀ MÁI
+CON GẤU|Gầm gừ trầm trầm, hay ăn mật ong.|2|GẤU
+CON DẾ|Ri ri ri, hát về đêm trong bụi cỏ.|3|DẾ
+MÁY BAY|Ù ù ù, ầm ầm rất to trên cao.|2
+XE MÁY|Brừm brừm, chạy trên đường.|2
+CHUÔNG CỬA|Kính coong kính coong, có khách tới nhà.|3
 # Từ trái nghĩa
 > Đây là từ trái nghĩa.
 LẠNH|Ngược nghĩa với từ: nóng.|1
@@ -671,3 +851,23 @@ TRÁI|Ngược nghĩa với từ: phải (bên phải).|1
 PHẢI|Ngược nghĩa với bên tay trái.|1
 CON GÁI|Ngược nghĩa với từ: con trai.|1|GÁI
 TRẢ LỜI|Ngược nghĩa với từ: hỏi.|2|ĐÁP
+CÓ|Ngược nghĩa với từ: không.|1
+KHÔNG|Ngược nghĩa với từ: có.|1
+DỄ|Ngược nghĩa với từ: khó.|1
+KHÓ|Ngược nghĩa với từ: dễ.|1
+TỐT|Ngược nghĩa với từ: xấu.|1
+GIÀU|Ngược nghĩa với từ: nghèo.|2
+KHỎE|Ngược nghĩa với từ: ốm.|2
+ỐM|Ngược nghĩa với từ: khỏe.|2
+THẬT|Ngược nghĩa với từ: giả.|2
+NGON|Ngược nghĩa với từ: dở.|2
+DỞ|Ngược nghĩa với từ: ngon.|2
+THẲNG|Ngược nghĩa với từ: cong.|2
+CONG|Ngược nghĩa với từ: thẳng.|2
+ĐẮNG|Ngược nghĩa với từ: ngọt.|2
+NGỌT|Ngược nghĩa với từ: đắng.|2
+YÊU|Ngược nghĩa với từ: ghét.|2
+GHÉT|Ngược nghĩa với từ: yêu.|2
+TĂNG|Ngược nghĩa với từ: giảm.|3
+GIẢM|Ngược nghĩa với từ: tăng.|3
+ĐẦY|Ngược nghĩa với từ: rỗng.|3

@@ -139,7 +139,22 @@
     { l: 3, q: 'Lá phổi nào nhỏ hơn một chút?', a: 'Phổi bên trái', w: ['Phổi bên phải', 'Hai lá bằng nhau', 'Tùy từng người'], e: 'Phổi bên trái nhường chỗ cho tim.' },
     { l: 3, q: 'Cơ nào làm việc suốt đời mà không biết mệt?', a: 'Cơ tim', w: ['Cơ bắp tay', 'Cơ đùi', 'Cơ bụng'], e: 'Cơ tim tự co bóp, em không cần điều khiển.' },
     { l: 3, q: 'Tin từ não truyền xuống tay chân qua đâu?', a: 'Tủy sống và dây thần kinh', w: ['Khí quản và phổi', 'Thực quản và dạ dày', 'Gan và thận'], e: 'Tin đi rất nhanh dọc theo dây thần kinh.' },
-    { l: 3, q: 'Cơ thể người có khoảng bao nhiêu cơ?', a: 'Hơn 600 cơ', w: ['Hơn 60 cơ', 'Hơn 6 cơ', 'Hơn 6.000 cơ'], e: 'Rất nhiều cơ cùng làm việc mỗi khi em cử động.' }
+    { l: 3, q: 'Cơ thể người có khoảng bao nhiêu cơ?', a: 'Hơn 600 cơ', w: ['Hơn 60 cơ', 'Hơn 6 cơ', 'Hơn 6.000 cơ'], e: 'Rất nhiều cơ cùng làm việc mỗi khi em cử động.' },
+    { l: 1, q: 'Chúng ta nhìn mọi vật bằng bộ phận nào?', a: 'Mắt', w: ['Tai', 'Mũi', 'Miệng'], e: 'Mắt giúp ta nhìn thấy màu sắc và hình dạng.' },
+    { l: 1, q: 'Chúng ta nghe âm thanh bằng bộ phận nào?', a: 'Tai', w: ['Mắt', 'Mũi', 'Tay'], e: 'Tai nhận âm thanh và báo cho não.' },
+    { l: 1, q: 'Bộ phận nào giúp ta ngửi mùi?', a: 'Mũi', w: ['Tai', 'Lưỡi', 'Mắt'], e: 'Mũi ngửi được mùi thơm và cả mùi khét.' },
+    { l: 1, q: 'Cơ thể em có mấy quả tim?', a: '1 quả', w: ['2 quả', '3 quả', '4 quả'], e: 'Mỗi người chỉ có một trái tim.' },
+    { l: 1, q: 'Khung xương giúp cơ thể làm gì?', a: 'Nâng đỡ và giữ dáng', w: ['Nghe âm thanh', 'Nhìn thấy đồ vật', 'Ngửi mùi thơm'], e: 'Nhờ xương mà ta đứng thẳng được.' },
+    { l: 2, q: 'Bộ phận nào giúp ta nếm vị của thức ăn?', a: 'Lưỡi', w: ['Tai', 'Mũi', 'Răng'], e: 'Lưỡi nếm được vị ngọt, mặn, chua và đắng.' },
+    { l: 2, q: 'Khi em chạy nhảy, tim đập thế nào?', a: 'Nhanh hơn', w: ['Chậm lại', 'Dừng lại', 'Không thay đổi'], e: 'Cơ thể cần nhiều ôxy hơn nên tim đập nhanh.' },
+    { l: 2, q: 'Chất nào trong thức ăn giúp xương chắc khỏe?', a: 'Canxi', w: ['Đường', 'Muối ăn', 'Nước ngọt'], e: 'Sữa, cá nhỏ và rau xanh có nhiều canxi.' },
+    { l: 2, q: 'Răng sữa của trẻ em sẽ làm gì khi lớn lên?', a: 'Rụng và được thay bằng răng mới', w: ['Mọc thêm mãi', 'Biến thành xương', 'Không bao giờ rụng'], e: 'Răng vĩnh viễn mọc lên thay cho răng sữa.' },
+    { l: 2, q: 'Mi mắt giúp ta làm gì?', a: 'Che chắn và bảo vệ mắt', w: ['Giúp ta nghe rõ', 'Giúp ta ngửi mùi', 'Giúp ta chạy nhanh'], e: 'Chớp mắt giúp bụi bay ra khỏi mắt.' },
+    { l: 2, q: 'Ôxy từ phổi vào máu rồi đi đến đâu?', a: 'Khắp nơi trong cơ thể', w: ['Chỉ đến chân', 'Chỉ đến tóc', 'Chỉ đến mũi'], e: 'Máu đưa ôxy đến mọi bộ phận.' },
+    { l: 3, q: 'Mỗi người có bao nhiêu chiếc răng sữa?', a: '20 chiếc', w: ['10 chiếc', '28 chiếc', '32 chiếc'], e: 'Trẻ nhỏ có đủ 20 chiếc răng sữa.' },
+    { l: 3, q: 'Chiếc xương nhỏ nhất cơ thể nằm ở đâu?', a: 'Trong tai', w: ['Trong ngón chân', 'Trong mũi', 'Trong bàn tay'], e: 'Xương bàn đạp trong tai chỉ to bằng hạt gạo.' },
+    { l: 3, q: 'Máu đi qua phổi để làm gì?', a: 'Lấy ôxy và thải khí cacbonic', w: ['Lấy thức ăn', 'Lọc nước tiểu', 'Làm nóng nước'], e: 'Phổi là nơi đổi khí: ôxy vào, khí cacbonic ra.' },
+    { l: 3, q: 'Cơ thể người có phần nước nhiều hay ít?', a: 'Hơn một nửa là nước', w: ['Hầu như không có nước', 'Chỉ có một giọt', 'Khoảng một phần mười'], e: 'Nước chiếm khoảng 6 phần 10 cơ thể, nên ta cần uống đủ nước.' },
   ];
 
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

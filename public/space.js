@@ -81,7 +81,22 @@
     { l: 3, q: 'Bên trong Sao Mộc xếp vừa khoảng bao nhiêu Trái Đất?', a: 'Khoảng 1.300', w: ['Khoảng 13', 'Khoảng 130', 'Khoảng 13.000'], e: 'Sao Mộc là hành tinh lớn nhất.' },
     { l: 3, q: 'Hành tinh nào có gió mạnh nhất Hệ Mặt Trời?', a: 'Sao Hải Vương', w: ['Trái Đất', 'Sao Hỏa', 'Sao Kim'], e: 'Gió trên Sao Hải Vương có lúc hơn 2.000 km một giờ.' },
     { l: 3, q: 'Một năm trên Sao Thủy dài bao lâu?', a: 'Khoảng 88 ngày Trái Đất', w: ['Khoảng 365 ngày', 'Khoảng 30 ngày', 'Khoảng 12 năm'], e: 'Sao Thủy ở gần Mặt Trời nên đi một vòng rất nhanh.' },
-    { l: 3, q: 'Nhật thực xảy ra khi nào?', a: 'Mặt Trăng đi vào giữa Mặt Trời và Trái Đất', w: ['Trái Đất đi vào giữa Mặt Trời và Mặt Trăng', 'Mây đen che hết bầu trời', 'Mặt Trời tắt đi'], e: 'Mặt Trăng che khuất Mặt Trời trong chốc lát. Đừng nhìn thẳng vào Mặt Trời nhé!' }
+    { l: 3, q: 'Nhật thực xảy ra khi nào?', a: 'Mặt Trăng đi vào giữa Mặt Trời và Trái Đất', w: ['Trái Đất đi vào giữa Mặt Trời và Mặt Trăng', 'Mây đen che hết bầu trời', 'Mặt Trời tắt đi'], e: 'Mặt Trăng che khuất Mặt Trời trong chốc lát. Đừng nhìn thẳng vào Mặt Trời nhé!' },
+    { l: 1, q: 'Ngôi sao nào gần Trái Đất nhất?', a: 'Mặt Trời', w: ['Sao Hỏa', 'Sao Hôm', 'Sao Bắc Đẩu'], e: 'Mặt Trời là ngôi sao gần Trái Đất nhất.' },
+    { l: 1, q: 'Phi hành gia là ai?', a: 'Người bay vào vũ trụ', w: ['Người lái xe buýt', 'Người trồng cây', 'Người nấu ăn'], e: 'Phi hành gia ngồi trong tàu vũ trụ để bay lên cao.' },
+    { l: 1, q: 'Em dùng gì để bay vào vũ trụ?', a: 'Tên lửa', w: ['Xe đạp', 'Thuyền buồm', 'Xe lửa'], e: 'Tên lửa phóng rất mạnh để thoát khỏi Trái Đất.' },
+    { l: 1, q: 'Ban đêm ta thấy vô số điểm sáng trên trời. Đó phần lớn là gì?', a: 'Các ngôi sao', w: ['Đèn điện', 'Đom đóm', 'Giọt mưa'], e: 'Các ngôi sao ở rất xa nên nhìn nhỏ xíu.' },
+    { l: 2, q: 'Hành tinh nào ở ngay sau Trái Đất, tính từ Mặt Trời?', a: 'Sao Hỏa', w: ['Sao Kim', 'Sao Mộc', 'Sao Thủy'], e: 'Thứ tự: Sao Thủy, Sao Kim, Trái Đất, Sao Hỏa.' },
+    { l: 2, q: 'Hành tinh nào nằm giữa Sao Thủy và Trái Đất?', a: 'Sao Kim', w: ['Sao Hỏa', 'Sao Mộc', 'Sao Thổ'], e: 'Sao Kim là hành tinh thứ 2 tính từ Mặt Trời.' },
+    { l: 2, q: 'Trên Mặt Trăng có không khí để thở không?', a: 'Không có', w: ['Có rất nhiều', 'Có ở khắp nơi', 'Chỉ có ban ngày'], e: 'Mặt Trăng không có không khí nên phi hành gia phải mang bình thở.' },
+    { l: 2, q: 'Vành đai của Sao Thổ làm từ gì?', a: 'Băng và đá', w: ['Dung nham', 'Nước biển', 'Khí nóng'], e: 'Vô số mảnh băng và đá nhỏ xoay quanh Sao Thổ.' },
+    { l: 2, q: 'Trái Đất tự quay một vòng quanh mình mất bao lâu?', a: 'Khoảng 24 giờ', w: ['Khoảng 1 giờ', 'Khoảng 1 tuần', 'Khoảng 1 năm'], e: 'Một vòng quay là một ngày và một đêm.' },
+    { l: 2, q: 'Người đầu tiên bước chân lên Mặt Trăng là ai?', a: 'Neil Armstrong', w: ['Yuri Gagarin', 'Alan Shepard', 'Isaac Newton'], e: 'Năm 1969, ông Neil Armstrong bước xuống Mặt Trăng.' },
+    { l: 3, q: 'Sao Diêm Vương hiện được xếp vào loại nào?', a: 'Hành tinh lùn', w: ['Hành tinh khí', 'Ngôi sao', 'Sao chổi'], e: 'Từ năm 2006, Sao Diêm Vương được gọi là hành tinh lùn.' },
+    { l: 3, q: 'Vành đai tiểu hành tinh nằm giữa hai hành tinh nào?', a: 'Sao Hỏa và Sao Mộc', w: ['Sao Kim và Trái Đất', 'Sao Thổ và Sao Thiên Vương', 'Sao Thủy và Sao Kim'], e: 'Rất nhiều khối đá nhỏ bay quanh Mặt Trời ở giữa Sao Hỏa và Sao Mộc.' },
+    { l: 3, q: 'Mặt Trăng đi quanh Trái Đất một vòng mất khoảng bao lâu?', a: 'Khoảng 1 tháng', w: ['Khoảng 1 ngày', 'Khoảng 1 tuần', 'Khoảng 1 năm'], e: 'Khoảng 27 ngày, gần bằng một tháng.' },
+    { l: 3, q: 'Nguyệt thực xảy ra khi nào?', a: 'Trái Đất đi vào giữa Mặt Trời và Mặt Trăng', w: ['Mặt Trăng đi vào giữa Mặt Trời và Trái Đất', 'Mặt Trời tắt đi', 'Mây che hết Mặt Trăng'], e: 'Bóng của Trái Đất che Mặt Trăng nên Mặt Trăng tối đi.' },
+    { l: 3, q: 'Người đầu tiên bay vào vũ trụ là ai?', a: 'Yuri Gagarin', w: ['Neil Armstrong', 'Buzz Aldrin', 'Albert Einstein'], e: 'Năm 1961, ông Yuri Gagarin bay một vòng quanh Trái Đất.' },
   ];
 
   const mulberry = s => () => { s |= 0; s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
