@@ -2036,23 +2036,25 @@ function drawBoard(){
 }
 /* Trường lớn: 3 lớp học (84 chỗ ngồi và đứng), sân chạy rộng, Góc phụ huynh rộng (48 chỗ). Tối đa MAX_KIDS bạn được vẽ để máy không bị nặng. */
 const TZ=37,TRX=2.4,TRZ=1.2,MAX_KIDS=150;   // Sân đua riêng (có hàng rào và cổng) nằm phía trước sân trường
-const YARD={x0:-26,x1:24,z0:-6.5,z1:20},PARENT={x:30,z:10};   // YARD: sân trường, nơi các bạn đang ở trang chính đi dạo
+const YARD={x0:-26,x1:24,z0:-6.5,z1:20},PARENT={x:33,z:36};   // YARD: sân trường, nơi các bạn đang ở trang chính đi dạo
 const TYPING_ROOMS=[-17.5],QUIZ_X=0,CHESS_X=17.5,ROOMS=[-17.5,0,17.5],ROOM_W=17.5,DESK_COLS=[-5.4,-1.8,1.8,5.4];
-/* Dãy lớp phía sau: Toán, Vũ trụ, Sinh học, Khoa học, Lập trình, Cờ tướng, Lớp học xây (mỗi lớp một phòng nhỏ, có chỗ ngồi và chỗ đứng) */
-const ROW2_Z=-33,ROW2_W=12;
+/* Bảy lớp nhỏ xếp thành hai cánh của chữ U ôm lấy sân trường: cánh trái 4 lớp, cánh phải 3 lớp, mặt lớp mở vào sân (về phía người nhìn).
+   Mỗi lớp là một nhóm riêng xoay quanh trục đứng; toạ độ trong lớp: x là chiều ngang, z là chiều sâu (bảng đen ở z âm). */
+const ROOM_D=11,ROOM_W2=12,ROOM_Z0=-2,ROOM_STEP=12,WING_X=32;
 const CLASSES2=[
-  {act:'space',name:'LỚP VŨ TRỤ',icon:'🪐',col:'#4a3f9a',board:['Hệ Mặt Trời','☀️ ☿ ♀ 🌍 ♂ ♃ ♄'],go:()=>showSpace()},
-  {act:'bio',name:'LỚP SINH HỌC',icon:'🫀',col:'#d94a5c',board:['Cơ thể của em','🫀 🫁 🧠 🦴'],go:()=>showBio()},
-  {act:'sci',name:'LỚP KHOA HỌC',icon:'🔬',col:'#14a38a',board:['Em làm nhà khoa học!','💧 🌱 💡 ⚙️'],go:()=>showSci()},
-  {act:'math',name:'LỚP TOÁN',icon:'➗',col:'#e4508a',board:['Hôm nay mình học toán!','2 + 3 = 5   ×   ÷'],go:()=>showMath()},
-  {act:'code',name:'LỚP LẬP TRÌNH',icon:'🤖',col:'#2b7fd0',board:['Xếp khối cho robot!','🤖 ➡️ ⭐ 🏁'],go:()=>showCode()},
-  {act:'xq',name:'LỚP CỜ TƯỚNG',icon:'🐘',col:'#b3261e',board:['Tướng, sĩ, tượng, xe!','帥 仕 相 俥 傌 炮'],go:()=>showXq()},
-  {act:'build',name:'LỚP HỌC XÂY',icon:'🏗',col:'#ee9124',board:['Xây nhà bằng khối','🏠 🚗 🌳 🐶'],go:()=>showBuild()}
-].map((c,i)=>Object.assign(c,{x:(i-3)*ROW2_W}));
+  {act:'space',name:'LỚP VŨ TRỤ',icon:'🪐',col:'#4a3f9a',board:['Hệ Mặt Trời','☀️ ☿ ♀ 🌍 ♂ ♃ ♄'],go:()=>showSpace(),side:-1,row:0},
+  {act:'bio',name:'LỚP SINH HỌC',icon:'🫀',col:'#d94a5c',board:['Cơ thể của em','🫀 🫁 🧠 🦴'],go:()=>showBio(),side:-1,row:1},
+  {act:'sci',name:'LỚP KHOA HỌC',icon:'🔬',col:'#14a38a',board:['Em làm nhà khoa học!','💧 🌱 💡 ⚙️'],go:()=>showSci(),side:-1,row:2},
+  {act:'build',name:'LỚP HỌC XÂY',icon:'🏗',col:'#ee9124',board:['Xây nhà bằng khối','🏠 🚗 🌳 🐶'],go:()=>showBuild(),side:-1,row:3},
+  {act:'math',name:'LỚP TOÁN',icon:'➗',col:'#e4508a',board:['Hôm nay mình học toán!','2 + 3 = 5   ×   ÷'],go:()=>showMath(),side:1,row:0},
+  {act:'code',name:'LỚP LẬP TRÌNH',icon:'🤖',col:'#2b7fd0',board:['Xếp khối cho robot!','🤖 ➡️ ⭐ 🏁'],go:()=>showCode(),side:1,row:1},
+  {act:'xq',name:'LỚP CỜ TƯỚNG',icon:'🐘',col:'#b3261e',board:['Tướng, sĩ, tượng, xe!','帥 仕 相 俥 傌 炮'],go:()=>showXq(),side:1,row:2}
+].map(c=>Object.assign(c,{gx:c.side*WING_X,gz:ROOM_Z0+c.row*ROOM_STEP,rot:c.side<0?Math.PI/2:-Math.PI/2}));   // rot: xoay để bảng đen quay ra phía ngoài, mặt lớp quay vào sân
+const roomXZ=(c,lx,lz)=>({x:c.gx+lx*Math.cos(c.rot)+lz*Math.sin(c.rot),z:c.gz-lx*Math.sin(c.rot)+lz*Math.cos(c.rot)});
 const R2SEATS={};
 CLASSES2.forEach(c=>{const a=[];
-  for(let r=0;r<2;r++)[-3,0,3].forEach(dx=>a.push({x:c.x+dx,z:ROW2_Z-4.2+r*2.8+1.2,yaw:Math.PI}));        // 6 chỗ ngồi
-  for(let i=0;i<8;i++)a.push({x:c.x-4.2+i*1.2,z:ROW2_Z+5.4,stand:true,yaw:Math.PI});                         // 8 chỗ đứng
+  for(let r=0;r<2;r++)[-3,0,3].forEach(dx=>{const q=roomXZ(c,dx,-4.2+r*2.8+1.2);a.push({x:q.x,z:q.z,yaw:Math.PI+c.rot});});   // 6 chỗ ngồi
+  for(let i=0;i<8;i++){const q=roomXZ(c,-4.2+i*1.2,5.4);a.push({x:q.x,z:q.z,stand:true,yaw:Math.PI+c.rot});}                  // 8 chỗ đứng gần cửa lớp
   R2SEATS[c.act]=a;});
 const PSLOTS=Array.from({length:48},(_,i)=>{const ring=Math.min(5,Math.floor(i/8)),a=(i%8)/8*Math.PI*2+ring*.4,r=2.1+ring*.55;return {x:PARENT.x+Math.cos(a)*r,z:PARENT.z+Math.sin(a)*r*.8};});
 const CHESS_TABLES=(()=>{const a=[];for(let r=0;r<2;r++)DESK_COLS.forEach(dx=>a.push({x:CHESS_X+dx,z:-17.4+r*4.6}));return a;})();   // 8 bàn cờ
@@ -2125,19 +2127,19 @@ function initWorld(T){
       });
     }
   });
-  /* Dãy lớp phía sau toà nhà chính */
+  /* Hai cánh chữ U: mỗi lớp dựng trong một nhóm riêng (toạ độ trong lớp), rồi xoay cho mặt lớp quay vào sân */
   CLASSES2.forEach((c,i)=>{
-    const x=c.x,z=ROW2_Z;
-    box(ROW2_W-.2,.3,11,dark?0xa08a64:0xe9d3a3,x,.15,z);
-    box(ROW2_W,5,.4,wall,x,2.5,z-5.7);box(ROW2_W+.4,.5,1.2,roofC,x,5.25,z-5.6);
-    box(.4,5,11,wall,x+ROW2_W/2,2.5,z);if(i===0)box(.4,5,11,wall,x-ROW2_W/2,2.5,z);
-    box(7.4,2.4,.2,0x8b5a2b,x,3.2,z-5.4);
-    const bd=new T.Mesh(new T.PlaneGeometry(7,2),new T.MeshBasicMaterial({map:canvasTex(T,512,146,(g,w,h)=>{g.fillStyle='#1f4a5a';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='700 38px '+FONT;g.fillText(c.board[0],w/2,44,w-20);g.font='700 46px '+FONT;g.fillText(c.board[1],w/2,100,w-20);})}));
-    bd.position.set(x,3.2,z-5.28);scene.add(bd);
+    const g=new T.Group();g.position.set(c.gx,0,c.gz);g.rotation.y=c.rot;scene.add(g);
+    box(ROOM_W2-.2,.3,ROOM_D,dark?0xa08a64:0xe9d3a3,0,.15,0,g);
+    box(ROOM_W2,5,.4,wall,0,2.5,-5.7,g);box(ROOM_W2+.4,.5,1.2,roofC,0,5.25,-5.6,g);
+    box(.4,1.2,ROOM_D,wall,ROOM_W2/2,.6,0,g);box(.4,1.2,ROOM_D,wall,-ROOM_W2/2,.6,0,g);   // vách ngăn thấp để nhìn thấy cả bé và bàn ghế bên trong
+    box(7.4,2.4,.2,0x8b5a2b,0,3.2,-5.4,g);
+    const bd=new T.Mesh(new T.PlaneGeometry(7,2),new T.MeshBasicMaterial({map:canvasTex(T,512,146,(cg,w,h)=>{cg.fillStyle='#1f4a5a';cg.fillRect(0,0,w,h);cg.fillStyle='#fff';cg.textAlign='center';cg.textBaseline='middle';cg.font='700 38px '+FONT;cg.fillText(c.board[0],w/2,44,w-20);cg.font='700 46px '+FONT;cg.fillText(c.board[1],w/2,100,w-20);})}));
+    bd.position.set(0,3.2,-5.28);g.add(bd);
     for(let r=0;r<2;r++)[-3,0,3].forEach((dx,k)=>{
-      const dz=z-4.2+r*2.8,cc=chairC[(r+k+i)%chairC.length];
-      box(2.2,.12,1.1,deskTop,x+dx,1.05,dz);box(.1,1,.1,deskLeg,x+dx-1,.55,dz);box(.1,1,.1,deskLeg,x+dx+1,.55,dz);
-      box(.9,.1,.9,cc,x+dx,.55,dz+1.2);box(.9,.8,.1,cc,x+dx,1,dz+1.62);
+      const dz=-4.2+r*2.8,cc=chairC[(r+k+i)%chairC.length];
+      box(2.2,.12,1.1,deskTop,dx,1.05,dz,g);box(.1,1,.1,deskLeg,dx-1,.55,dz,g);box(.1,1,.1,deskLeg,dx+1,.55,dz,g);
+      box(.9,.1,.9,cc,dx,.55,dz+1.2,g);box(.9,.8,.1,cc,dx,1,dz+1.62,g);
     });
   });
   /* Biển điện tử lớn trên lớp giữa */
@@ -2147,14 +2149,14 @@ function initWorld(T){
   const board=new T.Mesh(new T.PlaneGeometry(14.2,4.15),new T.MeshBasicMaterial({map:boardTex}));board.position.set(0,9,-20.97);scene.add(board);
   box(.5,3.8,.5,0x22253d,-6.5,7.1,-21.1);box(.5,3.8,.5,0x22253d,6.5,7.1,-21.1);
   /* Cây, ghế đá, cột cờ */
-  [[-30,-3],[-22,-6.6],[22,-6.6],[-31,9],[-31,21],[-27,31],[27,31],[-27,45],[27,45],[34,-5],[34,22]].forEach(([x,z])=>tree(x,z));
+  [[-22,-6.6],[22,-6.6],[-24,26],[24,26],[-44,0],[44,0],[-44,22],[44,22],[-27,45],[27,45],[-44,38],[44,52]].forEach(([x,z])=>tree(x,z));
   [[-9,-6.9],[9,-6.9],[-14,-6.9],[14,-6.9]].forEach(([x,z])=>{box(2.6,.15,.7,0x9b6b3a,x,.55,z);box(.12,.5,.12,0x555555,x-.9,.28,z);box(.12,.5,.12,0x555555,x+.9,.28,z);});
   /* Cờ đỏ sao vàng: cột cờ lớn bên trái sân, cờ nhỏ trên mái mỗi lớp học */
   const flagTex=canvasTex(T,480,320,(g,w,h)=>{g.fillStyle='#da251d';g.fillRect(0,0,w,h);g.fillStyle='#ffff00';g.beginPath();
     for(let i=0;i<10;i++){const r=i%2?96*.382:96,a=-Math.PI/2+i*Math.PI/5;const x=w/2+Math.cos(a)*r,y=h/2+8+Math.sin(a)*r;if(i)g.lineTo(x,y);else g.moveTo(x,y);}g.closePath();g.fill();});
   const flagMat=new T.MeshBasicMaterial({map:flagTex,side:T.DoubleSide});
-  box(.2,11.5,.2,0xdddddd,-31,5.75,-2);const knob=new T.Mesh(new T.SphereGeometry(.28,10,8),M(0xf5b700));knob.position.set(-31,11.6,-2);scene.add(knob);
-  const flagGeo=new T.PlaneGeometry(5.4,3.6,18,1);flagGeo.translate(2.7,0,0);const flag=new T.Mesh(flagGeo,flagMat);flag.position.set(-30.9,9.5,-2);scene.add(flag);
+  box(.2,11.5,.2,0xdddddd,-23.5,5.75,-4.5);const knob=new T.Mesh(new T.SphereGeometry(.28,10,8),M(0xf5b700));knob.position.set(-23.5,11.6,-4.5);scene.add(knob);
+  const flagGeo=new T.PlaneGeometry(5.4,3.6,18,1);flagGeo.translate(2.7,0,0);const flag=new T.Mesh(flagGeo,flagMat);flag.position.set(-23.4,9.5,-4.5);scene.add(flag);
   const flagBase=flagGeo.attributes.position.array.slice();
 
   /* Sân đua riêng: có hàng rào trắng và cổng ở phía trường */
@@ -2175,7 +2177,13 @@ function initWorld(T){
   roomSign('🧩 LỚP ĐỐ VUI',QUIZ_X,9,'quiz','#ee9124');
   roomSign('♞ LỚP CỜ VUA',CHESS_X,9,'chess','#36a653');
   hitBox(-17.5,17.4,'typing');hitBox(QUIZ_X,17.4,'quiz');hitBox(CHESS_X,17.4,'chess');
-  CLASSES2.forEach(c=>{roomSign(c.icon+' '+c.name,c.x,ROW2_W-1,c.act,c.col,12,ROW2_Z-5.2);[-1,1].forEach(sd=>box(.3,11.4,.3,0xdddddd,c.x+sd*(ROW2_W/2-1.2),5.7,ROW2_Z-5.3));hitBox(c.x,ROW2_W-.4,c.act,ROW2_Z,10.4);});
+  CLASSES2.forEach(c=>{
+    const q=roomXZ(c,0,5.6);                                   // biển đặt trên mái, ngay phía cửa lớp, hơi xoay về phía người nhìn để dễ đọc
+    roomSign(c.icon+' '+c.name,q.x,ROOM_W2-1,c.act,c.col,6.6,q.z);
+    links[links.length-1].rotation.y=-c.side*.75;
+    const h=new T.Mesh(new T.BoxGeometry(ROOM_D-.4,5,ROOM_W2-.4),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+    h.position.set(c.gx,2.6,c.gz);h.userData.link=c.act;scene.add(h);links.push(h);
+  });
   const props={flag,flagBase};
 
   /* Góc phụ huynh: nhà chờ rộng có bàn nước; các bạn đang ở Góc phụ huynh trong ứng dụng sẽ đứng ở đây */
@@ -2360,25 +2368,11 @@ function worldClick(e){
   const h=W3.ray.intersectObjects(W3.links,false)[0];if(!h)return;
   const lk=h.object.userData.link,c2=CLASSES2.find(c=>c.act===lk);if(c2)c2.go();else if(lk==='chess')goChess();else if(lk==='quiz')goQuiz();else goTyping();
 }
-/* đi tới dãy lớp sau (hoặc từ đó ra sân) thì vòng qua lối bên hông, không xuyên qua toà nhà chính */
-function routeWorld(k,tx,tz){
-  const toBack=tz<-23,s=(k.x<0?-1:1)*31,corridor=Math.abs(k.x)>=29;
-  if(toBack){
-    if(k.z<-23)return [tx,tz];                               // đã ở dãy sau
-    if(corridor)return [s,-26];                              // đi dọc lối bên hông
-    return k.z>-4?[s,k.z]:[tx,tz];                           // từ sân đi ngang ra lối bên hông
-  }
-  if(k.z<-4){                                                // từ dãy sau (hoặc đang trên lối bên hông) ra sân
-    if(corridor)return [s,-4];
-    if(k.z<-23)return [s,k.z];
-  }
-  return [tx,tz];
-}
 function worldLoop(){
   if(!W3||screen!=='world'){if(W3)W3.raf=0;return;}
   const now=performance.now(),t=(now-W3.t0)/1000,dt=Math.min(.05,(now-W3.last)/1000);W3.last=now;
-  const ang=W3.angle+(W3.touched?0:Math.sin(t*.15)*.3),R=34*W3.zoom*Math.max(1,2.1/W3.aspect),H=27*W3.zoom;
-  W3.cam.position.set(Math.sin(ang)*R,H,6+Math.cos(ang)*R);W3.cam.lookAt(0,.5,-5);
+  const ang=W3.angle+(W3.touched?0:Math.sin(t*.15)*.3),R=57*W3.zoom*Math.max(1,2.1/W3.aspect),H=48*W3.zoom;
+  W3.cam.position.set(Math.sin(ang)*R,H,6+Math.cos(ang)*R);W3.cam.lookAt(0,.5,13);
   {const P=W3.props;if(P){const pa=P.flag.geometry.attributes.position;for(let j=0;j<pa.count;j++){const x=P.flagBase[j*3];pa.array[j*3+2]=Math.sin(x*1.3-t*3.2)*.2*(x/5.4);}pa.needsUpdate=true;}}
   W3.sprites.forEach((k,key)=>{
     let tx,tz,spd,seat=null,cs=null;
@@ -2387,7 +2381,6 @@ function worldLoop(){
     else if(k.act==='parent'){const ps=PSLOTS[W3.pslot.get(key)||0];tx=ps.x;tz=ps.z;spd=3;}
     else if(SEATLIST[k.act]){const e=W3.cslot.get(key)||{a:k.act,i:0},L=SEATLIST[e.a]||SEATLIST[k.act];cs=L[e.i]||L[0];tx=cs.x;tz=cs.z;spd=7;}
     else{if(now>k.wt||Math.hypot(k.wx-k.x,k.wz-k.z)<.2){k.wx=YARD.x0+Math.random()*(YARD.x1-YARD.x0);k.wz=YARD.z0+Math.random()*(YARD.z1-YARD.z0);k.wt=now+3000+Math.random()*5000;}tx=k.wx;tz=k.wz;spd=1.7;}
-    {const rt=routeWorld(k,tx,tz);tx=rt[0];tz=rt[1];}
     const dx=tx-k.x,dz=tz-k.z,d=Math.hypot(dx,dz),step=Math.min(d,spd*dt);
     if(d>.001){k.x+=dx/d*step;k.z+=dz/d*step;}
     const moving=d>.12;
