@@ -187,6 +187,8 @@
         <div class="toggles"><button class="tg tg-sound" type="button" aria-label="Âm thanh" aria-pressed="true">🔊</button></div>
       </div>
       <h1 class="oneline">🤖 Lớp Lập trình</h1>
+      <div class="sptabs" role="tablist" aria-label="Chọn chế độ"><button class="chip" id="code-tab-robot" type="button" role="tab" aria-pressed="true">🤖 Robot nhặt sao</button><button class="chip" id="code-tab-studio" type="button" role="tab" aria-pressed="false">🎨 Sáng tạo</button></div>
+      <div id="code-robot">
       <div class="splist" id="code-levels" role="group" aria-label="Chọn bài"></div>
       <p class="note" id="code-text"></p>
       <div class="codewrap">
@@ -202,6 +204,30 @@
           <div class="codeprog" id="code-prog"></div>
           <div class="btns" style="justify-content:flex-start"><button class="btn primary" id="code-run" type="button">▶ Chạy</button><button class="chip" id="code-reset" type="button">↺ Robot về chỗ cũ</button><button class="chip" id="code-clear" type="button">🗑 Xoá hết</button></div>
           <p class="note">Em bấm vào khối để thêm vào chương trình, hoặc kéo thả khối. Muốn bỏ khối thì bấm dấu ✕ hoặc kéo khối về phía các khối lệnh. Bấm vào ô trống trong khối Lặp lại hoặc Nếu để thêm khối vào bên trong.</p>
+        </div>
+      </div>
+      </div>
+      <div id="code-studio" hidden>
+        <div class="crow" id="st-samples" role="group" aria-label="Dự án mẫu"></div>
+        <p class="note" id="st-text">Em kéo thả khối lệnh để nhân vật biết làm việc. Bấm 🟢 Cờ xanh để chạy. Bấm vào nhân vật rồi kéo để đặt chỗ đứng.</p>
+        <div class="stwrap">
+          <div class="stleft">
+            <div class="stbar"><button class="btn primary" id="st-run" type="button">🟢 Cờ xanh</button><button class="btn" id="st-stop" type="button">⏹ Dừng</button></div>
+            <div class="stage" id="st-stage" aria-label="Sân khấu"></div>
+            <div class="stvars" id="st-vars"></div>
+            <p class="note" id="st-status" aria-live="polite"></p>
+            <h3 class="sci-h3">Nhân vật</h3>
+            <div class="crow" id="st-sprites" role="group" aria-label="Chọn nhân vật"></div>
+            <div class="crow"><label>Tên <input id="st-name" type="text" maxlength="12"></label><label>Hình <select id="st-emoji"></select></label><label>Nền <select id="st-bg"></select></label></div>
+            <div class="crow"><button class="chip" id="st-add" type="button">➕ Thêm nhân vật</button><button class="chip" id="st-del" type="button">🗑 Xoá nhân vật</button><button class="chip" id="st-addvar" type="button">➕ Tạo biến</button></div>
+          </div>
+          <div class="stright">
+            <div class="stcats" id="st-cats" role="tablist" aria-label="Nhóm khối lệnh"></div>
+            <div class="stpal" id="st-pal"></div>
+            <h3 class="sci-h3" id="st-who"></h3><span class="note" id="st-count"></span>
+            <div class="stscripts" id="st-scripts"></div>
+            <p class="note">Bấm vào khối để thêm vào chương trình, hoặc kéo thả. Bấm vào ô "Thả khối vào đây" để chọn chỗ thêm. Kéo khối về bảng khối lệnh để bỏ, hoặc bấm ✕. Dự án tự lưu trong hồ sơ của em.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -772,6 +798,7 @@
 <script src="/body.js" defer></script>
 <script src="/science.js" defer></script>
 <script src="/code.js" defer></script>
+<script src="/studio.js" defer></script>
 <script src="/math.js" defer></script>
 <script src="/app.js" defer></script>
 </body>
